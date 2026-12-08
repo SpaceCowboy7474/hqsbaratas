@@ -1,0 +1,53 @@
+---
+titulo: Ordem de leitura dos clássicos (e de onde eles vieram)
+descricao: Por onde começar em Batman, graphic novel, mangá e Turma da Mônica, com a edição mais barata de cada um e a obra que veio antes.
+resumo: Por onde começar, e qual obra puxou a outra.
+ordem: 4
+---
+
+Clássico assusta porque parece que precisa ter lido tudo antes. Não precisa. Cada trilha abaixo começa num livro que se lê sozinho e mostra o que veio antes e o que veio depois.
+
+## Batman: comece pelo começo
+
+Frank Miller escreveu as duas histórias mais lidas do Batman em menos de dois anos. Leia na ordem da história, não da publicação: primeiro o começo da carreira, depois o fim.
+
+[[produtos:batman-ano-um,batman-cavaleiro-das-trevas]]
+
+**De onde veio e pra onde foi:** O Cavaleiro das Trevas saiu em 1986 e Ano Um em 1987. Ano Um serviu de base pro filme *Batman Begins* (2005), e boa parte do Batman sombrio do cinema vem dessas duas.
+
+## Graphic novel: a história real em quadrinhos
+
+Se você acha que quadrinho é só herói, estes dois mudam a ideia. São memórias, desenhadas por quem viveu ou ouviu a história.
+
+[[produtos:maus,persepolis]]
+
+**De onde veio e pra onde foi:** Maus abriu caminho pra quadrinho autobiográfico ser lido como literatura. Marjane Satrapi conta que ler Maus foi o que a fez pensar em contar a própria vida em quadrinhos; dali nasceu Persépolis.
+
+## Mangá: de Tezuka a Urasawa, de Devilman a Berserk
+
+Mangá tem genealogia longa, e conhecer duas linhas ajuda a escolher:
+
+- **Osamu Tezuka → Naoki Urasawa.** Tezuka criou Astro Boy nos anos 50. Urasawa pegou um arco de Astro Boy e reescreveu como thriller adulto em *Pluto*.
+- **Go Nagai → Kentaro Miura.** *Devilman*, dos anos 70, levou violência e horror pro mangá popular. Miura citava Devilman entre as influências de *Berserk*.
+
+Esses estão na lista do próximo guia, de mangá adulto. Por enquanto, dá pra procurar as edições na Amazon:
+
+- [[busca:pluto urasawa mangá|Pluto na Amazon]]
+- [[busca:devilman mangá|Devilman na Amazon]]
+- [[busca:berserk mangá|Berserk na Amazon]]
+
+## Turma da Mônica: a Graphic MSP
+
+A linha Graphic MSP chama outros autores pra recontar os personagens de Mauricio de Sousa. Laços é o mais conhecido e a porta de entrada mais fácil, pra criança e pra adulto.
+
+[[produtos:turma-da-monica-lacos]]
+
+**De onde veio e pra onde foi:** Laços saiu em 2013 e virou filme em 2019, com continuação. A linha Graphic MSP continua lançando novos títulos.
+
+## Pra se aprofundar
+
+- [Quadrinhos na Sarjeta](https://www.youtube.com/channel/UC34RhwFiRdaXbWokrVPnmhw), canal de análise de quadrinhos
+- [Quadrinhos na Sarjeta sobre Maus](https://www.youtube.com/results?search_query=Quadrinhos+na+Sarjeta+Maus)
+- [Quadrinhos na Sarjeta sobre Batman](https://www.youtube.com/results?search_query=Quadrinhos+na+Sarjeta+Batman+Frank+Miller)
+- [Ilha Kaijuu sobre Pluto e Tezuka](https://www.youtube.com/results?search_query=Ilha+Kaijuu+Pluto+Tezuka)
+- [Ilha Kaijuu sobre Devilman e Berserk](https://www.youtube.com/results?search_query=Ilha+Kaijuu+Devilman+Berserk)

@@ -1,0 +1,38 @@
+# DESIGN.md — HQs Baratas
+
+Uma linguagem visual só pra todas as páginas. Página nova segue estas regras.
+
+## Ideia
+Estante de papel. O site parece uma revista impressa e a coisa que fica na memória é a **estante**: livros viram lombadas tipográficas, de alturas diferentes, apoiadas numa prateleira preta. Todo o resto é quieto.
+
+## Cores (tokens em `src/estilo.css`)
+| Token | Hex | Uso |
+|---|---|---|
+| `--papel` | `#F5EFE3` | fundo |
+| `--papel-2` | `#EDE4D3` | fichas, lombada clara |
+| `--papel-3` | `#E3D7C1` | lombada clara alternada |
+| `--tinta` | `#1C1A17` | texto, prateleira, lombada escura |
+| `--cinza` | `#5E574D` | texto fraco (6,3:1 no papel) |
+| `--linha` | `#D9CFBD` | fios e bordas |
+| `--vermelho` | `#B3261E` | o único acento: links, botão, fio do h1, lombada de destaque (5,9:1 no papel) |
+
+## Tipografia (self-host em `src/fonts/`, licença OFL)
+- **Fraunces** (variável, opsz): títulos, wordmark, lombadas. Peso 600–800, entreletra negativa nos grandes.
+- **Source Serif 4**: corpo dos guias. 18 px, linha 1,65, coluna de ~68 caracteres (40rem).
+- **Inter**: botões, preços, menus, avisos.
+- Nada de caixa alta em rótulo, nada de palavra destacada no meio do título (a exceção é o wordmark).
+
+## Componentes
+- **Estante (capa):** uma lombada por livro, link pro guia dele, título em pé, preço no pé.
+- **Ficha (guias):** lombada escura com fios vermelhos + corpo em papel 2: título, autor/editora, "por que ler", preço com data, obs, botão "Ver na Amazon".
+- **Busca na Amazon:** formulário GET pra amazon.com.br/s com a tag; funciona sem JS.
+- **Aviso de afiliado:** uma linha no topo de cada guia e no fim da capa; completo em `/afiliados/`; frase de associado no rodapé de toda página.
+
+## Movimento
+Um momento só: as lombadas sobem pra estante ao abrir a capa (cascata de 45 ms). Hover: a lombada sobe 6 px. Com `prefers-reduced-motion` não tem animação.
+
+## Proibido
+Gradiente, sombra decorativa, ícone genérico, carrossel, pop-up, imagem gerada por IA, numeração 01/02/03 em coisa que não é sequência, seta "→" em botão.
+
+## Qualidade mínima
+Celular 360 px sem rolagem lateral (a estante rola dentro dela), foco visível, alvos de toque ≥ 44 px, página < 100 KB sem fontes.

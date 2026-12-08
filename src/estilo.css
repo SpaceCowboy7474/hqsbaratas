@@ -1,0 +1,232 @@
+/* HQs Baratas — regras em DESIGN.md */
+@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4-latin-wght-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --papel: #F5EFE3;
+  --papel-2: #EDE4D3;
+  --papel-3: #E3D7C1;
+  --tinta: #1C1A17;
+  --cinza: #5E574D;
+  --linha: #D9CFBD;
+  --vermelho: #B3261E;
+  --vermelho-escuro: #8E1D17;
+
+  --titulo: "Fraunces", Georgia, serif;
+  --texto: "Source Serif 4", Georgia, serif;
+  --ui: "Inter", system-ui, sans-serif;
+
+  --coluna: 40rem;
+  --largo: 68rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1.125rem/1.65 var(--texto);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; }
+a { color: var(--vermelho); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+a:hover { color: var(--vermelho-escuro); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 2px; }
+
+.pular { position: absolute; left: -999px; top: .5rem; background: var(--tinta); color: var(--papel); padding: .5rem 1rem; font-family: var(--ui); z-index: 10; }
+.pular:focus { left: .5rem; }
+.visualmente-oculto { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- topo e rodapé ---------- */
+.topo {
+  max-width: var(--largo); margin: 0 auto; padding: 1.25rem var(--gutter);
+  display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  border-bottom: 1px solid var(--linha);
+}
+.marca { font: 800 1.5rem/1 var(--titulo); font-variation-settings: "opsz" 72; color: var(--tinta); text-decoration: none; letter-spacing: -.01em; }
+.marca span { color: var(--vermelho); }
+.marca:hover { color: var(--tinta); }
+.topo nav { display: flex; gap: 1.25rem; font: 500 .9375rem/1 var(--ui); }
+.topo nav a { color: var(--tinta); text-decoration: none; padding: .5rem 0; }
+.topo nav a:hover { color: var(--vermelho); text-decoration: underline; }
+
+.rodape {
+  max-width: var(--largo); margin: 5rem auto 0; padding: 2.5rem var(--gutter) 3rem;
+  border-top: 1px solid var(--linha); color: var(--cinza); font: 400 .9375rem/1.6 var(--ui);
+}
+.marca--rodape { font-size: 1.25rem; margin: 0 0 .5rem; }
+.rodape p { margin: 0 0 .75rem; max-width: 38rem; }
+.rodape nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0; }
+.rodape nav a { color: var(--tinta); padding: .35rem 0; }
+.rodape-legal { font-size: .8125rem; }
+
+/* ---------- botões e busca ---------- */
+.botao {
+  display: inline-block; background: var(--vermelho); color: #fff; border: 0; cursor: pointer;
+  font: 600 .9375rem/1 var(--ui); padding: .85rem 1.25rem; min-height: 44px; border-radius: 3px; text-decoration: none;
+}
+.botao:hover { background: var(--vermelho-escuro); color: #fff; }
+
+.busca { margin: 2rem 0 0; max-width: 34rem; }
+.busca label { display: block; font: 500 .875rem/1.4 var(--ui); color: var(--cinza); margin-bottom: .5rem; }
+.busca-linha { display: flex; border: 1.5px solid var(--tinta); border-radius: 3px; background: #FBF8F1; }
+.busca input[type=search] { flex: 1; min-width: 0; border: 0; background: transparent; font: 400 1rem/1.2 var(--ui); padding: .8rem .9rem; color: var(--tinta); }
+.busca input[type=search]::placeholder { color: #857C70; }
+.busca input:focus { outline: none; }
+.busca-linha:focus-within { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.busca button { border: 0; background: var(--tinta); color: var(--papel); font: 600 .9375rem/1 var(--ui); padding: 0 1.1rem; cursor: pointer; min-height: 44px; }
+.busca button:hover { background: var(--vermelho); }
+
+.aviso { font: 400 .875rem/1.5 var(--ui); color: var(--cinza); max-width: var(--coluna); }
+
+/* ---------- capa ---------- */
+.capa { max-width: var(--largo); margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) var(--gutter) 2rem; }
+.capa h1 {
+  font: 700 clamp(2.4rem, 6.2vw, 4.75rem)/1.02 var(--titulo); font-variation-settings: "opsz" 144;
+  letter-spacing: -.025em; margin: 0; max-width: 15ch; text-wrap: balance;
+}
+.capa-linha-fina { font-size: clamp(1.125rem, 2vw, 1.3rem); color: var(--cinza); max-width: 36rem; margin: 1.5rem 0 0; }
+
+/* A estante: o elemento que dá a cara do site */
+.prateleira { max-width: var(--largo); margin: 2rem auto 0; padding: 0 var(--gutter); }
+.estante {
+  display: flex; align-items: flex-end; gap: 3px; height: clamp(15rem, 34vw, 21rem);
+  border-bottom: 10px solid var(--tinta); padding: 0 .25rem;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: thin;
+}
+.livro {
+  --fundo: var(--papel-2); --cor: var(--tinta);
+  flex: 1 0 3.1rem; max-width: 5.25rem; height: var(--h); position: relative;
+  background: var(--fundo); color: var(--cor); text-decoration: none;
+  border: 1px solid rgba(28, 26, 23, .18); border-bottom: 0; border-radius: 2px 2px 0 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: .7rem .2rem .55rem; transition: transform .18s ease;
+}
+.livro::before, .livro::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: currentColor; opacity: .35; }
+.livro::before { top: .4rem; }
+.livro::after { bottom: 2.1rem; }
+.livro--b { --fundo: var(--papel-3); }
+.livro--c { --fundo: var(--tinta); --cor: var(--papel); }
+.livro--d { --fundo: var(--vermelho); --cor: #fff; }
+.livro-titulo {
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  font: 650 1rem/1.05 var(--titulo); font-variation-settings: "opsz" 24;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-height: calc(100% - 2.6rem);
+}
+.livro-preco { font: 600 .6875rem/1 var(--ui); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.livro:hover, .livro:focus-visible { transform: translateY(-6px); color: var(--cor); }
+.prateleira-legenda { font: 400 .875rem/1.5 var(--ui); color: var(--cinza); margin: .75rem 0 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .livro { animation: entra .55s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 45ms + 120ms); }
+  @keyframes entra { from { translate: 0 105%; } to { translate: 0 0; } }
+}
+
+/* lista de guias */
+.guias { max-width: var(--largo); margin: 4.5rem auto 0; padding: 0 var(--gutter); }
+.guias > h2, .chamada-quiz h2, .guia-fim h2 {
+  font: 700 1.75rem/1.15 var(--titulo); font-variation-settings: "opsz" 72; letter-spacing: -.01em; margin: 0 0 1rem;
+}
+.guias-lista { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta); }
+.guias-lista li { border-bottom: 1px solid var(--linha); }
+.guia-item {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: .25rem 2rem; align-items: baseline;
+  padding: 1.25rem 0; color: var(--tinta); text-decoration: none;
+}
+.guia-item-titulo { font: 600 clamp(1.25rem, 2.4vw, 1.6rem)/1.2 var(--titulo); font-variation-settings: "opsz" 48; }
+.guia-item-resumo { color: var(--cinza); font-size: 1rem; }
+.guia-item:hover .guia-item-titulo { color: var(--vermelho); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+
+.chamada-quiz { max-width: var(--largo); margin: 4.5rem auto 2rem; padding: 2rem var(--gutter); }
+.chamada-quiz p { margin: 0 0 1.25rem; max-width: 34rem; }
+.p-inicio main > .aviso { margin: 0 auto; padding: 0 var(--gutter); max-width: var(--largo); }
+
+/* ---------- guia ---------- */
+.guia { max-width: var(--largo); margin: 0 auto; padding: 0 var(--gutter); }
+.guia-cabeca { max-width: 46rem; padding: clamp(2.5rem, 6vw, 4.5rem) 0 1.5rem; }
+.guia-volta { font: 500 .9375rem/1 var(--ui); margin: 0 0 1.75rem; }
+.guia-cabeca h1 {
+  font: 700 clamp(2.1rem, 5vw, 3.5rem)/1.06 var(--titulo); font-variation-settings: "opsz" 144;
+  letter-spacing: -.02em; margin: 0; text-wrap: balance;
+  border-top: 3px solid var(--vermelho); padding-top: 1rem;
+}
+.guia-linha-fina { font-size: 1.25rem; color: var(--cinza); margin: 1rem 0 0; }
+.guia-data { font: 500 .875rem/1.4 var(--ui); margin: 1.5rem 0 .25rem; }
+.guia-cabeca .aviso { margin: .75rem 0 0; }
+
+.texto { max-width: var(--coluna); }
+.texto h2 {
+  font: 700 1.6rem/1.2 var(--titulo); font-variation-settings: "opsz" 60; letter-spacing: -.01em;
+  margin: 3rem 0 .75rem;
+}
+.texto p, .texto ul { margin: 0 0 1.1rem; }
+.texto ul { padding-left: 1.2rem; }
+.texto li { margin-bottom: .45rem; }
+.texto li::marker { color: var(--vermelho); }
+.texto strong { font-weight: 650; }
+
+/* fichas de produto: lombada + texto */
+.fichas { display: grid; gap: 1rem; margin: 1.75rem 0 2rem; width: min(100%, 52rem); }
+.fichas:has(> .ficha:nth-child(2)) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.ficha {
+  display: grid; grid-template-columns: 3rem 1fr; background: var(--papel-2);
+  border: 1px solid var(--linha); border-radius: 3px; overflow: hidden;
+}
+.lombada {
+  background: var(--tinta); color: var(--papel); display: flex; align-items: center; justify-content: center;
+  padding: .9rem 0; position: relative;
+}
+.lombada::before, .lombada::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: var(--vermelho); }
+.lombada::before { top: .5rem; }
+.lombada::after { bottom: .5rem; }
+.lombada span {
+  writing-mode: vertical-rl; transform: rotate(180deg); font: 650 .9375rem/1 var(--titulo);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 15rem;
+}
+.ficha-corpo { padding: 1.1rem 1.2rem 1.25rem; display: flex; flex-direction: column; align-items: flex-start; }
+.ficha h3 { font: 650 1.2rem/1.2 var(--titulo); font-variation-settings: "opsz" 36; margin: 0; }
+.ficha-autor { font: 400 .875rem/1.4 var(--ui); color: var(--cinza); margin: .35rem 0 .75rem; }
+.ficha-porque { font-size: 1rem; line-height: 1.55; margin: 0 0 1rem; }
+.ficha-preco { font: 400 .875rem/1.3 var(--ui); color: var(--cinza); margin: auto 0 .2rem; font-variant-numeric: tabular-nums; }
+.ficha-preco strong { font-size: 1.25rem; font-weight: 700; color: var(--tinta); }
+.ficha-preco s { margin-left: .2rem; }
+.ficha-preco--sem { color: var(--tinta); font-weight: 600; }
+.ficha-obs { font: 400 .8125rem/1.4 var(--ui); color: var(--cinza); margin: 0 0 .25rem; }
+.ficha .botao { margin-top: .75rem; }
+
+.guia-fim { max-width: var(--coluna); margin-top: 4rem; padding-top: 2rem; border-top: 2px solid var(--tinta); }
+.guia-fim .busca { margin: 0 0 3rem; }
+.outros { padding-left: 1.2rem; }
+.outros li { margin-bottom: .5rem; }
+
+/* ---------- quiz ---------- */
+.quiz { max-width: var(--coluna); }
+.pergunta { border: 0; padding: 0; margin: 0 0 2rem; }
+.pergunta legend { font: 650 1.35rem/1.25 var(--titulo); margin-bottom: .75rem; padding: 0; }
+.pergunta-n { display: block; font: 500 .8125rem/1 var(--ui); color: var(--cinza); margin-bottom: .4rem; }
+.opcao {
+  display: flex; gap: .75rem; align-items: center; padding: .75rem 1rem; margin-bottom: .5rem; min-height: 48px;
+  border: 1px solid var(--linha); border-radius: 3px; background: #FBF8F1; cursor: pointer; font: 400 1rem/1.3 var(--ui);
+}
+.opcao:hover { border-color: var(--tinta); }
+.opcao:has(input:checked) { border-color: var(--vermelho); box-shadow: inset 4px 0 0 var(--vermelho); }
+.opcao input { accent-color: var(--vermelho); width: 1.1rem; height: 1.1rem; margin: 0; }
+.quiz-resultado:empty { display: none; }
+.quiz-resultado { max-width: var(--coluna); margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--tinta); }
+.quiz-resultado h2 { font: 700 1.75rem/1.2 var(--titulo); margin: 0 0 .5rem; }
+.quiz-resultado .fichas { margin-top: 1rem; }
+.quiz-resultado:focus { outline: none; }
+
+/* ---------- celular ---------- */
+@media (max-width: 40rem) {
+  body { font-size: 1.0625rem; }
+  .guia-item { grid-template-columns: 1fr; }
+  .estante { gap: 2px; }
+  .livro { flex-basis: 2.6rem; }
+  .livro-titulo { font-size: .875rem; }
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://spacecowboy7474.github.io/hqsbaratas/sitemap.xml

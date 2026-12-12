@@ -15,13 +15,17 @@ Frank Miller escreveu duas das histórias mais conhecidas do Batman com um ano d
 
 **De onde veio e pra onde foi:** O Cavaleiro das Trevas saiu em 1986 e Ano Um em 1987. Ano Um serviu de base pro filme *Batman Begins* (2005), e boa parte do Batman sombrio do cinema vem dessas duas.
 
+**Depois do Batman:** Watchmen saiu entre 1986 e 1987, no mesmo período do Cavaleiro das Trevas, e leva a mesma pergunta mais longe: como seria o mundo se herói existisse de verdade.
+
+[[produtos:watchmen]]
+
 ## Graphic novel: a história real em quadrinhos
 
 Se você acha que quadrinho é só herói, estes dois mudam a ideia. São memórias, desenhadas por quem viveu ou ouviu a história.
 
-[[produtos:maus,persepolis]]
+[[produtos:maus,persepolis,retalhos]]
 
-**De onde veio e pra onde foi:** Maus abriu caminho pra quadrinho autobiográfico ser lido como literatura. Marjane Satrapi conta que ler Maus foi o que a fez pensar em contar a própria vida em quadrinhos; dali nasceu Persépolis.
+**De onde veio e pra onde foi:** Maus abriu caminho pra quadrinho autobiográfico ser lido como literatura. Marjane Satrapi conta que ler Maus foi o que a fez pensar em contar a própria vida em quadrinhos; dali nasceu Persépolis. Retalhos, de 2003, é da mesma linha: memória longa, desenhada pelo próprio autor.
 
 ## Mangá: de Tezuka a Urasawa, de Devilman a Berserk
 
@@ -30,9 +34,12 @@ Mangá tem genealogia longa, e conhecer duas linhas ajuda a escolher:
 - **Osamu Tezuka → Naoki Urasawa.** Tezuka criou Astro Boy nos anos 50. Urasawa pegou um arco de Astro Boy e reescreveu como thriller adulto em *Pluto*.
 - **Go Nagai → Kentaro Miura.** *Devilman*, dos anos 70, levou violência e horror pro mangá popular. Miura citava Devilman entre as influências de *Berserk*.
 
-Esses estão na lista do próximo guia, de mangá adulto. Por enquanto, dá pra procurar as edições na Amazon:
+Pluto saiu de novo pela Panini em 2024, em 8 volumes, e é a porta mais fácil dessa linha:
 
-- [[busca:pluto urasawa mangá|Pluto na Amazon]]
+[[produtos:pluto-1]]
+
+Devilman e Berserk entram no próximo guia, de mangá adulto. Por enquanto, dá pra procurar as edições na Amazon:
+
 - [[busca:devilman mangá|Devilman na Amazon]]
 - [[busca:berserk mangá|Berserk na Amazon]]
 

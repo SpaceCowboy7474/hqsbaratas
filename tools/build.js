@@ -18,6 +18,11 @@ const dataBR = iso => iso.split('-').reverse().join('/');
 const linkProduto = p => `https://www.amazon.com.br/dp/${p.asin}?tag=${config.tag}`;
 const linkBusca = q => `https://www.amazon.com.br/s?k=${encodeURIComponent(q)}&tag=${config.tag}`;
 const EXT = 'rel="sponsored nofollow noopener" target="_blank"';
+// capas: 1º a imagem do Amazon Associados (formato SiteStripe), 2º Open Library pelo ISBN, 3º a lombada tipográfica (site.js troca na hora)
+const capaAmz = p => p.capa || `https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=${p.asin}&Format=_SL250_&ID=AsinImage&MarketPlace=BR&ServiceVersion=20070822&WS=1&tag=${config.tag}`;
+const capaOL = p => /^[0-9]{9}[0-9X]$/.test(p.asin) ? `https://covers.openlibrary.org/b/isbn/${p.asin}-M.jpg?default=false` : '';
+const capaImg = (p, cls = 'capa-img') => `<img class="${cls}" src="${esc(capaAmz(p))}" data-alt="${esc(capaOL(p))}" alt="Capa de ${esc(p.titulo)}" loading="lazy" decoding="async" width="160" height="240" referrerpolicy="no-referrer-when-downgrade">`;
+const tituloCurto = p => p.titulo.replace(/,? vol\. 1$/, '');
 const P = config.mostrarPreco; // textos que falam de preço mudam com isso
 
 function frontmatter(src) {
@@ -41,7 +46,7 @@ function preco(p) {
 function ficha(p) {
   const ed = [p.editora, p.edicao].filter(Boolean).join(', ');
   return `<article class="ficha">
-  <div class="lombada" aria-hidden="true"><span>${esc(p.titulo)}</span></div>
+  <div class="ficha-capa">${capaImg(p)}<div class="lombada" aria-hidden="true"><span>${esc(p.titulo)}</span></div></div>
   <div class="ficha-corpo">
     ${p.genero ? `<p class="ficha-genero">${icone(p.genero, 'icone icone--p')}${esc(NOMES[p.genero])}</p>` : ''}
     <h3>${esc(p.titulo)}</h3>
@@ -67,6 +72,12 @@ function estante(ids, rel) {
       ${pr ? `<span class="livro-preco">${pr}</span>` : ''}
     </a>`;
   }).join('') + `</div>`;
+}
+
+function cartaoCapa(p, rel) {
+  return `<li><a class="cc" href="${rel}guias/${p.guias[0]}/">
+    <span class="cc-capa">${capaImg(p)}<span class="cc-lomb" aria-hidden="true">${esc(tituloCurto(p))}</span></span>
+    <span class="cc-tit">${esc(tituloCurto(p))}</span><span class="cc-aut">${esc(p.autor.split(',')[0])}</span></a></li>`;
 }
 
 function buscaAmazon(id) {
@@ -246,32 +257,44 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
   grava(slug, pagina({ caminho: `${slug}/`, titulo: meta.titulo, descricao: meta.descricao, corpo, rel }));
 }
 
-// quiz
+// quiz: 6 perguntas, uma por vez; cada resposta dá pontos pros livros que combinam (site.js)
 {
   const rel = '../';
-  const dados = produtos.map(p => ({ id: p.id, titulo: p.titulo, porque: p.porque, link: linkProduto(p), guia: p.guias[0],
-    guiaTitulo: guias.find(g => g.slug === p.guias[0]).meta.titulo, preco: config.mostrarPreco && p.preco != null ? `${brl(p.preco)} em ${dataBR(p.conferido)}` : '' }));
-  const pergunta = (n, legenda, nome, opcoes) => `<fieldset class="pergunta">
-    <legend><span class="pergunta-n">${n} de 3</span> ${legenda}</legend>
+  const dados = produtos.map(p => ({ id: p.id, titulo: p.titulo, autor: p.autor, porque: p.porque, link: linkProduto(p), guia: p.guias[0],
+    guiaTitulo: guias.find(g => g.slug === p.guias[0]).meta.titulo, genero: p.genero, generoNome: NOMES[p.genero], tags: p.tags || [],
+    faixa: p.preco == null ? null : p.preco <= 40 ? 40 : p.preco <= 80 ? 80 : 999, capa: capaAmz(p), capaAlt: capaOL(p) }));
+  const PERG = [
+    ['genero', 'Que tipo de história você quer?', [['heroi', 'Herói e ação'], ['manga', 'Mangá'], ['graphic', 'História real, contada em quadrinho'], ['terror', 'Terror'], ['ficcao', 'Ficção científica'], ['psicologia', 'Psicologia e comportamento'], ['leve', 'Algo leve, pra qualquer idade']]],
+    ['clima', 'E o clima?', [['pesado', 'Pesado, de ficar pensando depois'], ['aventura', 'Aventura e ritmo rápido'], ['emocionante', 'Emocionante, que mexe com a gente'], ['leve', 'Leve e divertido']]],
+    ['tamanho', 'Curta ou longa?', [['curta', 'Curta, que acaba num livro ou em poucos'], ['longa', 'Uma série pra acompanhar por meses'], ['tanto', 'Tanto faz']]],
+    ['formato', 'Quadrinho ou livro de texto?', [['hq', 'Quadrinho ou mangá'], ['texto', 'Livro de texto'], ['tanto', 'Tanto faz']]],
+    ['nivel', 'Você já lê muito disso?', [['iniciante', 'Tô começando agora'], ['meio', 'Leio de vez em quando'], ['experiente', 'Leio bastante, quero algo mais denso']]],
+    ['orcamento', 'Quanto quer gastar agora?', [['40', 'Até uns R$ 40'], ['80', 'Até uns R$ 80'], ['livre', 'Tanto faz, quero acertar na escolha']]],
+  ];
+  const pergunta = ([nome, legenda, opcoes], n) => `<fieldset class="pergunta" data-n="${n}">
+    <legend><span class="pergunta-n">${n} de ${PERG.length}</span> ${legenda}</legend>
     ${opcoes.map(([v, t]) => `<label class="opcao"><input type="radio" name="${nome}" value="${v}" required> <span>${t}</span></label>`).join('')}
   </fieldset>`;
   const corpo = `<article class="guia quiz-pagina">
   <header class="guia-cabeca">
+    ${icone('manga', 'icone icone--g')}
     <h1>Qual HQ ler primeiro?</h1>
-    <p class="guia-linha-fina">Três perguntas e uma primeira leitura pra começar sem gastar muito.</p>
+    <p class="guia-linha-fina">Seis perguntas rápidas. No fim vem uma indicação principal e mais duas opções, com capa e o guia de cada uma.</p>
     ${avisoCurto(rel)}
   </header>
   <form class="quiz" id="quiz">
-    ${pergunta(1, 'Que tipo de história você quer?', 'tipo', [['heroi', 'Herói e ação'], ['manga', 'Mangá'], ['real', 'História real'], ['leve', 'Algo leve, pra qualquer idade']])}
-    ${pergunta(2, 'Curta ou longa?', 'tamanho', [['curta', 'Curta, que acaba num livro ou poucos'], ['longa', 'Uma série pra acompanhar']])}
-    ${pergunta(3, 'Quanto quer gastar agora?', 'orcamento', [['40', 'Até uns R$ 40'], ['80', 'Até uns R$ 80'], ['livre', 'Tanto faz, quero o melhor']])}
-    <button class="botao" type="submit">Ver indicação</button>
+    <div class="quiz-progresso" aria-hidden="true"><span id="quiz-barra"></span></div>
+    ${PERG.map((p, i) => pergunta(p, i + 1)).join('')}
+    <div class="quiz-nav">
+      <button class="botao botao--sec" type="button" id="quiz-volta" hidden>Voltar</button>
+      <button class="botao" type="submit" id="quiz-vai">Ver indicação</button>
+    </div>
   </form>
   <div class="quiz-resultado" id="quiz-resultado" aria-live="polite" tabindex="-1"></div>
   <noscript><p>O quiz precisa de JavaScript. Os <a href="${rel}#guias">guias</a> têm as mesmas indicações.</p></noscript>
   <script type="application/json" id="quiz-dados">${JSON.stringify({ produtos: dados, rel }).replace(/</g, '\\u003c')}</script>
 </article>`;
-  grava('quiz', pagina({ caminho: 'quiz/', titulo: 'Qual HQ ler primeiro?', descricao: 'Três perguntas pra escolher a primeira HQ, mangá ou graphic novel pelo menor preço.', corpo, rel, og: 'quiz' }));
+  grava('quiz', pagina({ caminho: 'quiz/', titulo: 'Qual HQ ler primeiro?', descricao: 'Seis perguntas pra escolher a primeira HQ, mangá, graphic novel ou livro, com capa e o guia de cada indicação.', corpo, rel, og: 'quiz' }));
 }
 
 // início
@@ -282,7 +305,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
       <span class="guia-item-titulo">${esc(g.meta.titulo)}</span>
       <span class="guia-item-resumo">${esc(g.meta.resumo)}</span>
     </a></li>`).join('');
-  const ordemEstante = ['maus', 'batman-ano-um', 'death-note-black-1', 'persepolis', 'haikyu-big-1', 'mal-estar-na-civilizacao', 'one-piece-3em1-1', 'turma-da-monica-lacos', 'batman-cavaleiro-das-trevas', 'em-busca-de-sentido', 'jojolion-1', 'pedagogia-do-oprimido', 'tornar-se-pessoa'];
+  const ordemEstante = ['maus', 'batman-ano-um', 'death-note-black-1', 'watchmen', 'persepolis', 'haikyu-big-1', 'uzumaki', 'mal-estar-na-civilizacao', 'one-piece-3em1-1', 'turma-da-monica-lacos', 'pluto-1', 'batman-cavaleiro-das-trevas', 'em-busca-de-sentido', 'retalhos', 'jojolion-1', 'pedagogia-do-oprimido', 'tornar-se-pessoa'];
   const corpo = `<section class="capa">
   <h1>${P ? 'Quadrinho, mangá e livro pelo menor preço, com data.' : 'Quadrinho, mangá e livro sem gastar muito.'}</h1>
   <p class="capa-linha-fina">${P ? 'Guias pra escolher o que ler e onde sai mais barato. Cada preço foi conferido à mão e mostra o dia em que foi visto.' : 'Guias pra escolher o que ler, por onde começar e qual edição costuma sair mais em conta.'}</p>
@@ -297,9 +320,21 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
   <h2 id="t-guias">Guias</h2>
   <ol class="guias-lista">${lista}</ol>
 </section>
+<section class="generos" aria-labelledby="t-generos">
+  <h2 id="t-generos">Por gênero</h2>
+  ${['heroi', 'manga', 'graphic', 'terror', 'psicologia', 'leve'].map(g => { const ps = produtos.filter(p => p.genero === g); return ps.length ? `<div class="genero">
+    <h3>${icone(g, 'icone icone--p')}${esc(NOMES[g])} <span>${ps.length} ${ps.length > 1 ? 'livros' : 'livro'}</span></h3>
+    <ul class="capas">${ps.map(p => cartaoCapa(p, rel)).join('')}</ul>
+  </div>` : ''; }).join('')}
+</section>
+${(() => { const ps = produtos.filter(p => p.preco != null && p.preco <= 50).sort((a, b) => a.preco - b.preco); return ps.length ? `<section class="generos baratos" aria-labelledby="t-baratos">
+  <h2 id="t-baratos">Pra começar gastando pouco</h2>
+  <p class="generos-linha">Os livros mais em conta dos guias na última conferência, do mais barato pro mais caro. O preço muda, então confira na Amazon.</p>
+  <ul class="capas">${ps.map(p => cartaoCapa(p, rel)).join('')}</ul>
+</section>` : ''; })()}
 <section class="chamada-quiz">
   <h2>Não sabe por onde começar?</h2>
-  <p>Três perguntas e o quiz indica uma primeira leitura que cabe no seu orçamento.</p>
+  <p>Seis perguntas e o quiz indica uma primeira leitura, com mais duas opções e a capa de cada uma.</p>
   <a class="botao" href="quiz/">Fazer o quiz</a>
 </section>
 ${avisoCurto(rel)}`;

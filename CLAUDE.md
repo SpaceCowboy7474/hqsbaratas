@@ -20,5 +20,6 @@ Site estático de guias pra ler quadrinho, mangá e livro gastando pouco. Meta: 
 - Todo preço tem data de conferência. Não publicar preço sem conferir.
 - Texto neutro, sem voz do Lucas, sem gíria. "Por que ler" escrito do zero, nada copiado de canal.
 - Links da Amazon sempre com a tag e `rel="sponsored"`. Aviso de afiliado em toda página.
-- Sem imagem gerada por IA. v1 sem capa.
+- Sem imagem gerada por IA. Capa de livro só da Amazon (imagem do Associados, formato SiteStripe) ou do Open Library, nunca salva no repositório. Se não carregar, o site mostra a lombada tipográfica (src/site.js). Campo `capa` no produtos.json fixa uma capa à mão.
+- Quiz: cada produto tem `tags` (curta/longa, pesado/aventura/emocionante/leve, hq/texto, iniciante/experiente, ficcao) que somam pontos no quiz (src/site.js). Produto novo precisa de tags.
 - Nunca push direto na `main`: branch `claude/<assunto>` + PR. Muse revisa, Lucas aprova.

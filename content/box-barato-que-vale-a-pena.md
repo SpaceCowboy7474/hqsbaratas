@@ -20,9 +20,9 @@ Se o volume avulso estiver em promoção abaixo disso, o avulso ganha. Se não, 
 
 ## Edição completa: a história inteira num livro
 
-Algumas obras saíram em partes e depois ganharam edição completa. Quando existe, ela costuma custar menos que as partes somadas.
+Algumas obras saíram em partes e depois ganharam edição completa. Quando existe, ela costuma custar menos que as partes somadas. Persépolis junta os quatro volumes originais; Uzumaki, de terror, junta os três do Japão.
 
-[[produtos:persepolis]]
+[[produtos:persepolis,uzumaki]]
 
 ## Quando o box não vale
 

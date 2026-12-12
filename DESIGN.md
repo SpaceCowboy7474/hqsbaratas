@@ -28,6 +28,11 @@ Estante de papel. O site parece uma revista impressa e a coisa que fica na memó
 - **Busca na Amazon:** formulário GET pra amazon.com.br/s com a tag; funciona sem JS.
 - **Aviso de afiliado:** uma linha no topo de cada guia e no fim da capa; completo em `/afiliados/`; frase de associado no rodapé de toda página.
 
+## Capas
+- Ficha: capa à esquerda, sobre fundo de tinta. Sem capa, volta a lombada escura com os fios vermelhos.
+- Capa do site: prateleiras "Por gênero", uma por gênero, com cartões de capa que rolam pro lado.
+- Imagem só da Amazon (Associados) ou do Open Library. Nada de capa redesenhada ou gerada.
+
 ## Ícones
 - Desenhados à mão em `tools/icones.js`: viewBox 32, traço de tinta 1,75 com pontas redondas e **um** detalhe em vermelho.
 - Um por guia (na lista da capa e no topo do guia) e um por gênero (na ficha, com o nome do gênero).

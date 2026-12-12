@@ -21,7 +21,7 @@ const EXT = 'rel="sponsored nofollow noopener" target="_blank"';
 // capas: 1º a imagem do Amazon Associados (formato SiteStripe), 2º Open Library pelo ISBN, 3º a lombada tipográfica (site.js troca na hora)
 const capaAmz = p => p.capa || `https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=${p.asin}&Format=_SL250_&ID=AsinImage&MarketPlace=BR&ServiceVersion=20070822&WS=1&tag=${config.tag}`;
 const capaOL = p => /^[0-9]{9}[0-9X]$/.test(p.asin) ? `https://covers.openlibrary.org/b/isbn/${p.asin}-M.jpg?default=false` : '';
-const capaImg = (p, cls = 'capa-img') => `<img class="${cls}" src="${capaAmz(p)}" data-alt="${capaOL(p)}" alt="Capa de ${esc(p.titulo)}" loading="lazy" decoding="async" width="160" height="240" referrerpolicy="no-referrer-when-downgrade">`;
+const capaImg = (p, cls = 'capa-img') => `<img class="${cls}" src="${esc(capaAmz(p))}" data-alt="${esc(capaOL(p))}" alt="Capa de ${esc(p.titulo)}" loading="lazy" decoding="async" width="160" height="240" referrerpolicy="no-referrer-when-downgrade">`;
 const tituloCurto = p => p.titulo.replace(/,? vol\. 1$/, '');
 const P = config.mostrarPreco; // textos que falam de preço mudam com isso
 
@@ -77,7 +77,7 @@ function estante(ids, rel) {
 function cartaoCapa(p, rel) {
   return `<li><a class="cc" href="${rel}guias/${p.guias[0]}/">
     <span class="cc-capa">${capaImg(p)}<span class="cc-lomb" aria-hidden="true">${esc(tituloCurto(p))}</span></span>
-    <span class="cc-tit">${esc(tituloCurto(p))}</span><span class="cc-aut">${esc(p.autor.split(/,| e /)[0])}</span></a></li>`;
+    <span class="cc-tit">${esc(tituloCurto(p))}</span><span class="cc-aut">${esc(p.autor.split(',')[0])}</span></a></li>`;
 }
 
 function buscaAmazon(id) {
@@ -262,7 +262,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
   const rel = '../';
   const dados = produtos.map(p => ({ id: p.id, titulo: p.titulo, autor: p.autor, porque: p.porque, link: linkProduto(p), guia: p.guias[0],
     guiaTitulo: guias.find(g => g.slug === p.guias[0]).meta.titulo, genero: p.genero, generoNome: NOMES[p.genero], tags: p.tags || [],
-    preco: p.preco, capa: capaAmz(p), capaAlt: capaOL(p) }));
+    faixa: p.preco == null ? null : p.preco <= 40 ? 40 : p.preco <= 80 ? 80 : 999, capa: capaAmz(p), capaAlt: capaOL(p) }));
   const PERG = [
     ['genero', 'Que tipo de história você quer?', [['heroi', 'Herói e ação'], ['manga', 'Mangá'], ['graphic', 'História real, contada em quadrinho'], ['terror', 'Terror'], ['ficcao', 'Ficção científica'], ['psicologia', 'Psicologia e comportamento'], ['leve', 'Algo leve, pra qualquer idade']]],
     ['clima', 'E o clima?', [['pesado', 'Pesado, de ficar pensando depois'], ['aventura', 'Aventura e ritmo rápido'], ['emocionante', 'Emocionante, que mexe com a gente'], ['leve', 'Leve e divertido']]],
@@ -329,7 +329,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
 </section>
 ${(() => { const ps = produtos.filter(p => p.preco != null && p.preco <= 50).sort((a, b) => a.preco - b.preco); return ps.length ? `<section class="generos baratos" aria-labelledby="t-baratos">
   <h2 id="t-baratos">Pra começar gastando pouco</h2>
-  <p class="generos-linha">Os livros dos guias que custavam até R$ 50 na última conferência, do mais barato pro mais caro. O preço muda, então confira na Amazon.</p>
+  <p class="generos-linha">Os livros mais em conta dos guias na última conferência, do mais barato pro mais caro. O preço muda, então confira na Amazon.</p>
   <ul class="capas">${ps.map(p => cartaoCapa(p, rel)).join('')}</ul>
 </section>` : ''; })()}
 <section class="chamada-quiz">

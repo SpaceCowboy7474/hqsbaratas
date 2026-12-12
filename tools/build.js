@@ -63,11 +63,11 @@ function estante(ids, rel) {
   // estante da capa: lombadas de alturas diferentes, cada uma leva ao guia do livro
   const alturas = [92, 78, 86, 100, 72, 94, 82, 88, 76, 98, 84, 90, 80];
   const tons = ['a', 'b', 'c', 'a', 'd', 'b', 'a', 'c', 'b', 'd', 'a', 'c', 'b'];
-  return `<div class="estante" role="list">` + ids.map((id, i) => {
+  return `<div class="estante">` + ids.map((id, i) => {
     const p = byId[id];
     const guia = p.guias[0];
     const pr = config.mostrarPreco && p.preco != null ? brl(p.preco) : '';
-    return `<a role="listitem" class="livro livro--${tons[i % tons.length]}" style="--h:${alturas[i % alturas.length]}%;--i:${i}" href="${rel}guias/${guia}/">
+    return `<a class="livro livro--${tons[i % tons.length]}" style="--h:${alturas[i % alturas.length]}%;--i:${i}" href="${rel}guias/${guia}/">
       <span class="livro-titulo">${esc(p.titulo.replace(/,? vol\. 1$/, ''))}</span>
       ${pr ? `<span class="livro-preco">${pr}</span>` : ''}
     </a>`;
@@ -146,7 +146,7 @@ function pagina({ caminho, titulo, descricao, corpo, rel, classe = '', og = 'pad
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(tituloDoc)}</title>
 <meta name="description" content="${esc(descricao)}">
-<link rel="canonical" href="${url}">
+${caminho === '404.html' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(descricao)}">
 <meta property="og:url" content="${url}">

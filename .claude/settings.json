@@ -1,4 +1,10 @@
 {
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./**/*.key)"
+    ]
+  },
   "extraKnownMarketplaces": {
     "addy-web-quality-skills": {
       "source": {

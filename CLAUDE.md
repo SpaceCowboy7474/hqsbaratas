@@ -26,4 +26,4 @@ Site estático de guias pra ler quadrinho, mangá e livro gastando pouco. Meta: 
 
 ## Skills do projeto (`.claude/settings.json`)
 - **web-quality-skills** (addyosmani): auditoria de SEO, performance, acessibilidade e boas práticas antes de PR.
-- **impeccable** (pbakaus): design e revisão contra cara de IA (`/impeccable audit`, `critique`, `polish`). Roda um script automático no começo da sessão e depois de cada edição (aprovado pelo Lucas em 11/12). Falta rodar `/impeccable init` uma vez com o Lucas pra gerar o `PRODUCT.md`; o `DESIGN.md` daqui continua valendo.
+- **impeccable** (pbakaus): design e revisão contra cara de IA (`/impeccable audit`, `critique`, `polish`). Roda um script automático no começo da sessão e depois de cada edição (aprovado pelo Lucas em 11/12). O `/impeccable init` já rodou (12/12): contexto de produto no `PRODUCT.md`; o `DESIGN.md` daqui continua valendo.

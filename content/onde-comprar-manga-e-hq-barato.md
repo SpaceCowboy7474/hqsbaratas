@@ -40,4 +40,4 @@ Banca ainda é onde sai muito mangá em formato simples, pelo preço de capa. Fe
 
 ## Pra se aprofundar
 
-- [Vídeos sobre mercado de quadrinhos no Brasil no YouTube](https://www.youtube.com/results?search_query=mercado+de+quadrinhos+no+brasil)
+- [Quadrinhos na Sarjeta sobre o mercado de quadrinhos](https://www.youtube.com/channel/UC34RhwFiRdaXbWokrVPnmhw/search?query=mercado)

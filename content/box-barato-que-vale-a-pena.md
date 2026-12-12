@@ -39,4 +39,5 @@ Os boxes aparecem mais em promoção grande, como a Black Friday, e no site das 
 
 ## Pra se aprofundar
 
-- [Vídeos sobre edições de mangá no Brasil no YouTube](https://www.youtube.com/results?search_query=edi%C3%A7%C3%B5es+de+mang%C3%A1+no+brasil+vale+a+pena)
+- [Ilha Kaijuu](https://www.youtube.com/@ilhakaijuu), canal de crítica de quadrinhos e mangá
+- [Ilha Kaijuu sobre mangá](https://www.youtube.com/@ilhakaijuu/search?query=mang%C3%A1)

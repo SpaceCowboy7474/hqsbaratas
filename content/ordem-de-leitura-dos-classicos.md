@@ -47,7 +47,8 @@ A linha Graphic MSP chama outros autores pra recontar os personagens de Mauricio
 ## Pra se aprofundar
 
 - [Quadrinhos na Sarjeta](https://www.youtube.com/channel/UC34RhwFiRdaXbWokrVPnmhw), canal de análise de quadrinhos
-- [Quadrinhos na Sarjeta sobre Maus](https://www.youtube.com/results?search_query=Quadrinhos+na+Sarjeta+Maus)
-- [Quadrinhos na Sarjeta sobre Batman](https://www.youtube.com/results?search_query=Quadrinhos+na+Sarjeta+Batman+Frank+Miller)
-- [Ilha Kaijuu sobre Pluto e Tezuka](https://www.youtube.com/results?search_query=Ilha+Kaijuu+Pluto+Tezuka)
-- [Ilha Kaijuu sobre Devilman e Berserk](https://www.youtube.com/results?search_query=Ilha+Kaijuu+Devilman+Berserk)
+- [Ilha Kaijuu](https://www.youtube.com/@ilhakaijuu), canal de crítica de quadrinhos e mangá
+- [Quadrinhos na Sarjeta sobre Maus](https://www.youtube.com/channel/UC34RhwFiRdaXbWokrVPnmhw/search?query=Maus)
+- [Quadrinhos na Sarjeta sobre Batman](https://www.youtube.com/channel/UC34RhwFiRdaXbWokrVPnmhw/search?query=Batman)
+- [Ilha Kaijuu sobre Pluto e Tezuka](https://www.youtube.com/@ilhakaijuu/search?query=Tezuka)
+- [Ilha Kaijuu sobre Devilman e Berserk](https://www.youtube.com/@ilhakaijuu/search?query=Devilman)

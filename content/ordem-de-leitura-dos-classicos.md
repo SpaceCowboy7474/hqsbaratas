@@ -1,6 +1,6 @@
 ---
 titulo: Ordem de leitura dos clássicos (e de onde eles vieram)
-descricao: Por onde começar em Batman, graphic novel, mangá e Turma da Mônica, com a edição mais barata de cada um e a obra que veio antes.
+descricao: Por onde começar em Batman, graphic novel, mangá, Turma da Mônica e ficção científica, com a edição mais barata de cada um e a obra que veio antes.
 resumo: Por onde começar, e qual obra puxou a outra.
 ordem: 4
 ---
@@ -50,6 +50,14 @@ A linha Graphic MSP chama outros autores pra recontar os personagens de Mauricio
 [[produtos:turma-da-monica-lacos]]
 
 **De onde veio e pra onde foi:** Laços saiu em 2013 e virou filme em 2019, com continuação. A linha Graphic MSP continua lançando novos títulos.
+
+## Ficção científica: do espaço ao cyberpunk
+
+Três obras, da mais leve à mais densa: um álbum brasileiro curto, um mangá em seis volumes e o romance que deu nome ao cyberpunk. Leia nessa ordem.
+
+[[produtos:astronauta-magnetar,akira-1,neuromancer]]
+
+**De onde veio e pra onde foi:** Akira começou a sair no Japão em 1982 e Neuromancer foi publicado em 1984. Os dois ajudaram a fixar a cara do cyberpunk: cidade enorme, tecnologia por todo lado e personagens à margem. Magnetar é de 2012 e abriu a linha Graphic MSP, a mesma de Laços.
 
 ## Pra se aprofundar
 

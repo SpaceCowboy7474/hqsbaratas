@@ -282,3 +282,26 @@ a:hover { color: var(--vermelho-escuro); text-decoration-thickness: 2px; }
 .fichas--um { width: min(100%, 36rem); }
 @media (prefers-reduced-motion: reduce) { .cc-capa, .quiz-progresso span { transition: none; } }
 @media (max-width: 40rem) { .ficha { grid-template-columns: 5.5rem 1fr; } .capas { grid-auto-columns: 7.25rem; } }
+
+/* ---------- biblioteca ---------- */
+.biblioteca, .obra { max-width: 60rem; }
+.filtros { margin: 1.5rem 0 1rem; }
+.filtros-rot { font: 600 .8125rem/1 var(--ui); color: var(--cinza); margin: 1rem 0 .5rem; }
+.filtros-linha { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filtro { font: 500 .875rem/1 var(--ui); color: var(--tinta); background: transparent; border: 1px solid var(--linha); border-radius: 3px; padding: .6rem .85rem; min-height: 44px; cursor: pointer; }
+.filtro[aria-pressed="true"] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+.filtro:focus-visible { outline: 2px solid var(--vermelho); outline-offset: 2px; }
+.filtros-conta { font: 400 .875rem/1.4 var(--ui); color: var(--cinza); min-height: 1.4em; margin: .75rem 0 0; }
+.capas--grade { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); overflow: visible; row-gap: 1.5rem; margin-top: 1rem; }
+.capas li[hidden] { display: none; }
+.trilhas { margin-top: 3rem; border-top: 1px solid var(--linha); padding-top: 1.5rem; }
+.trilhas h3 { font: 650 1.1rem/1.2 var(--titulo); margin: 1.5rem 0 .5rem; }
+.trilha { margin: 0; padding-left: 1.4rem; font: 400 1.0625rem/1.6 var(--texto); }
+.trilha li { padding: .15rem 0; }
+.trilha li[aria-current] strong { color: var(--vermelho); }
+.obra-topo { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 1.5rem; align-items: start; margin: 1.5rem 0 1rem; }
+.obra-topo .ficha-capa { width: 10rem; }
+.obra-ed { font: 400 1rem/1.5 var(--ui); margin: 0 0 .5rem; }
+.obra-ed span { display: block; font: 600 .8125rem/1.3 var(--ui); color: var(--cinza); }
+.obra .ficha-genero { display: flex; align-items: center; }
+@media (max-width: 30rem) { .obra-topo { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; } .obra-topo .ficha-capa { width: 7.5rem; } }

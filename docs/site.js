@@ -78,7 +78,8 @@
       '<p class="ficha-autor">' + esc(p.autor) + '</p><p class="ficha-porque">' + esc(p.porque) + '</p>' +
       '<p class="ficha-preco ficha-preco--sem">Preço na Amazon</p>' +
       '<a class="botao" href="' + p.link + '" rel="sponsored nofollow noopener" target="_blank">Ver na Amazon</a>' +
-      '<p class="ficha-guia">Está no guia <a href="' + dados.rel + 'guias/' + p.guia + '/">' + esc(p.guiaTitulo) + '</a>.</p></div></article>';
+      '<p class="ficha-guia"><a href="' + dados.rel + p.obra + '">Ficha completa na Biblioteca</a>' +
+      (p.guia ? '. Está no guia <a href="' + dados.rel + 'guias/' + p.guia + '/">' + esc(p.guiaTitulo) + '</a>.' : '') + '</p></div></article>';
   }
 
   form.addEventListener('submit', function (e) {
@@ -112,4 +113,26 @@
   form.noValidate = true; // o passo a passo confere cada pergunta; o navegador travaria nas escondidas
   form.classList.add('quiz--passos');
   mostra(0);
+})();
+
+// ---------- biblioteca: filtro por gênero e por nível ----------
+(function () {
+  var caixa = document.getElementById('filtros'), acervo = document.getElementById('acervo');
+  if (!caixa || !acervo) return;
+  var itens = acervo.querySelectorAll('li'), conta = document.getElementById('filtros-conta'), f = { genero: '', nivel: '' };
+  caixa.hidden = false;
+  function aplica() {
+    var n = 0;
+    itens.forEach(function (li) {
+      var ok = (!f.genero || li.dataset.genero === f.genero) && (!f.nivel || li.dataset.nivel === f.nivel);
+      li.hidden = !ok; if (ok) n++;
+    });
+    conta.textContent = n === itens.length ? '' : n === 0 ? 'Nenhuma obra com esses filtros.' : n + (n > 1 ? ' obras' : ' obra');
+  }
+  caixa.addEventListener('click', function (e) {
+    var b = e.target.closest('.filtro'); if (!b) return;
+    f[b.dataset.f] = b.dataset.v;
+    caixa.querySelectorAll('.filtro[data-f="' + b.dataset.f + '"]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    aplica();
+  });
 })();

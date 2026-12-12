@@ -6,7 +6,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'docs');
-const { config, produtos } = JSON.parse(fs.readFileSync(path.join(ROOT, 'produtos.json'), 'utf8'));
+const { config, produtos, trilhas = [] } = JSON.parse(fs.readFileSync(path.join(ROOT, 'produtos.json'), 'utf8'));
 const { NOMES } = require('./icones.js');
 const erros = [];
 const avisos = [];
@@ -32,6 +32,11 @@ for (const p of produtos) {
     if (dias > 30) avisos.push(`${p.id}: preço conferido há ${Math.floor(dias)} dias, conferir de novo`);
   }
 }
+// ordens de leitura da Biblioteca e guias de cada produto
+for (const t of trilhas) for (const id of t.ids) if (!ids.has(id)) erros.push(`ordem de leitura "${t.nome}": produto não existe: ${id}`);
+const guiasExistem = new Set(fs.readdirSync(path.join(ROOT, 'content')).filter(f => f.endsWith('.md')).map(f => f.slice(0, -3)));
+for (const p of produtos) for (const g of p.guias || []) if (!guiasExistem.has(g)) erros.push(`${p.id}: guia não existe: ${g}`);
+for (const p of produtos) if (!fs.existsSync(path.join(OUT, 'biblioteca', p.id, 'index.html'))) erros.push(`${p.id}: falta a página na Biblioteca`);
 if (!/^[a-z0-9-]+-20$/.test(config.tag)) erros.push(`tag de afiliado estranha: ${config.tag}`);
 
 // páginas

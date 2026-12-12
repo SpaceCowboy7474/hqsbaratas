@@ -9,7 +9,7 @@ Não existe uma loja que seja sempre a mais barata. O preço de quadrinho no Bra
 
 ## Amazon: lançamento e catálogo
 
-Pra volume novo, série em andamento e edição que acabou de sair, a Amazon costuma ter o menor preço com frete grátis. Os descontos em quadrinhos muitas vezes passam de 30% do preço de capa e voltam a subir sem aviso.
+Pra volume novo, série em andamento e edição que acabou de sair, a Amazon costuma ter o menor preço com frete grátis. O desconto muda de uma semana pra outra e volta a subir sem aviso.
 
 [[produtos:haikyu-big-1,one-piece-3em1-1,maus]]
 
@@ -17,7 +17,7 @@ Duas coisas pra olhar na página antes de comprar: se quem vende é a própria A
 
 ## Pré-venda: o desconto que pouca gente aproveita
 
-Livro em pré-venda vendido pela Amazon tem garantia de menor preço: se o preço cair entre a compra e o envio, você paga o menor. Então reservar cedo não tem risco de pagar mais. A garantia não vale pra vendedor parceiro, só quando quem vende é a própria Amazon. Vale pra lançamentos de editora grande, como os de bolso da Panini e as edições especiais da JBC.
+Livro em pré-venda vendido pela Amazon tem garantia de menor preço: se o preço cair entre a compra e o envio, você paga o menor. Então reservar cedo não tem risco de pagar mais. A garantia não vale pra vendedor parceiro, só quando quem vende é a própria Amazon.
 
 ## Site da editora: kits e exclusivos
 

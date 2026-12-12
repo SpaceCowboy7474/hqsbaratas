@@ -9,6 +9,7 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'docs');
 const { config, produtos } = JSON.parse(fs.readFileSync(path.join(ROOT, 'produtos.json'), 'utf8'));
 const byId = Object.fromEntries(produtos.map(p => [p.id, p]));
+const { icone, NOMES } = require('./icones.js');
 
 // ---------- utilidades ----------
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -42,6 +43,7 @@ function ficha(p) {
   return `<article class="ficha">
   <div class="lombada" aria-hidden="true"><span>${esc(p.titulo)}</span></div>
   <div class="ficha-corpo">
+    ${p.genero ? `<p class="ficha-genero">${icone(p.genero, 'icone icone--p')}${esc(NOMES[p.genero])}</p>` : ''}
     <h3>${esc(p.titulo)}</h3>
     <p class="ficha-autor">${esc(p.autor)}. ${esc(ed)}</p>
     <p class="ficha-porque">${esc(p.porque)}</p>
@@ -123,7 +125,7 @@ function markdown(body, rel) {
 // ---------- página ----------
 const avisoCurto = rel => `<p class="aviso">Os links de compra são de afiliado: se você comprar por eles, o site ganha uma comissão e você não paga nada a mais. <a href="${rel}afiliados/">Como funciona</a>.</p>`;
 
-function pagina({ caminho, titulo, descricao, corpo, rel, classe = '' }) {
+function pagina({ caminho, titulo, descricao, corpo, rel, classe = '', og = 'padrao', tipo = 'website', ld = null }) {
   const url = config.url + '/' + caminho;
   const tituloDoc = caminho === '' ? `${config.site}: quadrinho, mangá e livro pelo menor preço` : `${titulo} | ${config.site}`;
   return `<!doctype html>
@@ -137,8 +139,15 @@ function pagina({ caminho, titulo, descricao, corpo, rel, classe = '' }) {
 <meta property="og:title" content="${esc(titulo)}">
 <meta property="og:description" content="${esc(descricao)}">
 <meta property="og:url" content="${url}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${tipo}">
 <meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="${config.site}">
+<meta property="og:image" content="${config.url}/og/${og}.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(titulo)}">
+<meta name="twitter:card" content="summary_large_image">${ld ? `
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 <meta name="theme-color" content="#F5EFE3">
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${config.site}" href="${rel}feed.xml">
@@ -203,6 +212,7 @@ for (const g of guias) {
   const corpo = `<article class="guia">
   <header class="guia-cabeca">
     <p class="guia-volta"><a href="${rel}#guias">Todos os guias</a></p>
+    ${icone(g.slug, 'icone icone--g')}
     <h1>${esc(g.meta.titulo)}</h1>
     <p class="guia-linha-fina">${esc(g.meta.descricao)}</p>
     ${P ? `<p class="guia-data">Preços conferidos em ${dataBR(config.dataConferencia)}</p>` : `<p class="guia-data">Atualizado em ${dataBR(config.dataConferencia)}</p>`}
@@ -218,7 +228,10 @@ ${markdown(g.body, rel)}
     <ul class="outros">${outros}</ul>
   </aside>
 </article>`;
-  grava(`guias/${g.slug}`, pagina({ caminho: `guias/${g.slug}/`, titulo: g.meta.titulo, descricao: g.meta.descricao, corpo, rel, classe: 'p-guia' }));
+  const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: g.meta.titulo, description: g.meta.descricao, inLanguage: 'pt-BR',
+    dateModified: config.dataConferencia, image: `${config.url}/og/${g.slug}.png`, mainEntityOfPage: `${config.url}/guias/${g.slug}/`,
+    publisher: { '@type': 'Organization', name: config.site, url: config.url } };
+  grava(`guias/${g.slug}`, pagina({ caminho: `guias/${g.slug}/`, titulo: g.meta.titulo, descricao: g.meta.descricao, corpo, rel, classe: 'p-guia', og: g.slug, tipo: 'article', ld }));
 }
 
 // páginas fixas
@@ -258,13 +271,14 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
   <noscript><p>O quiz precisa de JavaScript. Os <a href="${rel}#guias">guias</a> têm as mesmas indicações.</p></noscript>
   <script type="application/json" id="quiz-dados">${JSON.stringify({ produtos: dados, rel }).replace(/</g, '\\u003c')}</script>
 </article>`;
-  grava('quiz', pagina({ caminho: 'quiz/', titulo: 'Qual HQ ler primeiro?', descricao: 'Três perguntas pra escolher a primeira HQ, mangá ou graphic novel pelo menor preço.', corpo, rel }));
+  grava('quiz', pagina({ caminho: 'quiz/', titulo: 'Qual HQ ler primeiro?', descricao: 'Três perguntas pra escolher a primeira HQ, mangá ou graphic novel pelo menor preço.', corpo, rel, og: 'quiz' }));
 }
 
 // início
 {
   const rel = '';
   const lista = guias.map(g => `<li><a class="guia-item" href="guias/${g.slug}/">
+      ${icone(g.slug, 'icone guia-item-icone')}
       <span class="guia-item-titulo">${esc(g.meta.titulo)}</span>
       <span class="guia-item-resumo">${esc(g.meta.resumo)}</span>
     </a></li>`).join('');
@@ -289,7 +303,8 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
   <a class="botao" href="quiz/">Fazer o quiz</a>
 </section>
 ${avisoCurto(rel)}`;
-  grava('', pagina({ caminho: '', titulo: config.site, descricao: 'Guias pra ler quadrinho, mangá e livro gastando pouco: onde comprar, por onde começar e qual edição sai mais em conta.', corpo, rel, classe: 'p-inicio' }));
+  grava('', pagina({ caminho: '', titulo: config.site, descricao: 'Guias pra ler quadrinho, mangá e livro gastando pouco: onde comprar, por onde começar e qual edição sai mais em conta.', corpo, rel, classe: 'p-inicio', og: 'capa',
+    ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: config.site, url: config.url + '/', inLanguage: 'pt-BR' } }));
 }
 
 // 404 (caminhos absolutos a partir da raiz do site)

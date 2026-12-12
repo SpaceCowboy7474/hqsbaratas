@@ -28,11 +28,20 @@ Estante de papel. O site parece uma revista impressa e a coisa que fica na memó
 - **Busca na Amazon:** formulário GET pra amazon.com.br/s com a tag; funciona sem JS.
 - **Aviso de afiliado:** uma linha no topo de cada guia e no fim da capa; completo em `/afiliados/`; frase de associado no rodapé de toda página.
 
+## Ícones
+- Desenhados à mão em `tools/icones.js`: viewBox 32, traço de tinta 1,75 com pontas redondas e **um** detalhe em vermelho.
+- Um por guia (na lista da capa e no topo do guia) e um por gênero (na ficha, com o nome do gênero).
+- Ícone novo segue o mesmo traço. Nada de biblioteca pronta de ícones.
+
+## Imagem de compartilhar (OG)
+- `python tools/og.py` gera `src/og/<guia>.png` (1200×630): papel, título em Fraunces, ícone do guia, lombadas e a prateleira.
+- Guia novo: rodar o `og.py` antes do `build.js`. O `check.js` acusa página sem imagem.
+
 ## Movimento
 Um momento só: as lombadas sobem pra estante ao abrir a capa (cascata de 45 ms). Hover: a lombada sobe 6 px. Com `prefers-reduced-motion` não tem animação.
 
 ## Proibido
-Gradiente, sombra decorativa, ícone genérico, carrossel, pop-up, imagem gerada por IA, numeração 01/02/03 em coisa que não é sequência, seta "→" em botão.
+Gradiente, sombra decorativa, ícone de biblioteca pronta, carrossel, pop-up, imagem gerada por IA, numeração 01/02/03 em coisa que não é sequência, seta "→" em botão.
 
 ## Qualidade mínima
 Celular 360 px sem rolagem lateral (a estante rola dentro dela), foco visível, alvos de toque ≥ 44 px, página < 100 KB sem fontes.

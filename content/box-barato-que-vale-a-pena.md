@@ -32,7 +32,7 @@ Algumas obras saíram em partes e depois ganharam edição completa. Quando exis
 
 ## Onde procurar box
 
-Os boxes aparecem mais em datas de promoção grande e no site das próprias editoras. Dá pra buscar direto na Amazon:
+Os boxes aparecem mais em promoção grande, como a Black Friday, e no site das próprias editoras. Dá pra buscar direto na Amazon:
 
 - [[busca:box mangá|Boxes de mangá na Amazon]]
 - [[busca:box hq quadrinhos|Boxes de HQ na Amazon]]

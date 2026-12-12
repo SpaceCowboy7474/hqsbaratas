@@ -52,7 +52,7 @@ a:hover { color: var(--vermelho-escuro); text-decoration-thickness: 2px; }
 .marca span { color: var(--vermelho); }
 .marca:hover { color: var(--tinta); }
 .topo nav { display: flex; gap: 1.25rem; font: 500 .9375rem/1 var(--ui); }
-.topo nav a { color: var(--tinta); text-decoration: none; padding: .5rem 0; }
+.topo nav a { color: var(--tinta); text-decoration: none; padding: .5rem 0; min-height: 44px; display: inline-flex; align-items: center; }
 .topo nav a:hover { color: var(--vermelho); text-decoration: underline; }
 
 .rodape {
@@ -62,7 +62,7 @@ a:hover { color: var(--vermelho-escuro); text-decoration-thickness: 2px; }
 .marca--rodape { font-size: 1.25rem; margin: 0 0 .5rem; }
 .rodape p { margin: 0 0 .75rem; max-width: 38rem; }
 .rodape nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: 1rem 0; }
-.rodape nav a { color: var(--tinta); padding: .35rem 0; }
+.rodape nav a { color: var(--tinta); padding: .35rem 0; min-height: 44px; display: inline-flex; align-items: center; }
 .rodape-legal { font-size: .8125rem; }
 
 /* ---------- botões e busca ---------- */
@@ -135,11 +135,19 @@ a:hover { color: var(--vermelho-escuro); text-decoration-thickness: 2px; }
 .guias-lista { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--tinta); }
 .guias-lista li { border-bottom: 1px solid var(--linha); }
 .guia-item {
-  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: .25rem 2rem; align-items: baseline;
+  display: grid; grid-template-columns: 2.5rem minmax(0, 1.2fr) minmax(0, 1fr); gap: .25rem 1.25rem; align-items: center;
   padding: 1.25rem 0; color: var(--tinta); text-decoration: none;
 }
 .guia-item-titulo { font: 600 clamp(1.25rem, 2.4vw, 1.6rem)/1.2 var(--titulo); font-variation-settings: "opsz" 48; }
 .guia-item-resumo { color: var(--cinza); font-size: 1rem; }
+.guia-item-icone { width: 2.25rem; height: 2.25rem; color: var(--tinta); }
+.guia-item:hover .guia-item-icone { color: var(--vermelho); }
+
+/* ---------- ícones (tools/icones.js) ---------- */
+.icone { display: inline-block; flex: none; vertical-align: middle; }
+.icone--g { width: 3rem; height: 3rem; margin: 0 0 .75rem; color: var(--tinta); display: block; }
+.icone--p { width: 1.15rem; height: 1.15rem; margin-right: .4rem; }
+.ficha-genero { font: 600 .75rem/1 var(--ui); color: var(--cinza); margin: 0 0 .5rem; display: flex; align-items: center; letter-spacing: .01em; }
 .guia-item:hover .guia-item-titulo { color: var(--vermelho); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
 
 .chamada-quiz { max-width: var(--largo); margin: 4.5rem auto 2rem; padding: 2rem var(--gutter); }
@@ -225,7 +233,9 @@ a:hover { color: var(--vermelho-escuro); text-decoration-thickness: 2px; }
 /* ---------- celular ---------- */
 @media (max-width: 40rem) {
   body { font-size: 1.0625rem; }
-  .guia-item { grid-template-columns: 1fr; }
+  .guia-item { grid-template-columns: 2.25rem minmax(0, 1fr); align-items: start; }
+  .guia-item-icone { width: 2rem; height: 2rem; grid-row: span 2; margin-top: .15rem; }
+  .guia-item-resumo { grid-column: 2; }
   .estante { gap: 2px; }
   .livro { flex-basis: 2.6rem; }
   .livro-titulo { font-size: .875rem; }

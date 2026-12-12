@@ -13,7 +13,7 @@ Série que já terminou tem fim garantido: você sabe quantos volumes vai compra
 
 [[produtos:death-note-black-1]]
 
-Série longa em andamento é ótima, mas é compromisso de anos. Se for começar uma, prefira as edições que juntam vários volumes em um, como os 3 em 1 da Panini ou os formatos Big da JBC.
+Série longa em andamento é compromisso de anos. Se for começar uma, prefira as edições que juntam vários volumes em um, como os 3 em 1 da Panini ou os formatos Big da JBC.
 
 [[produtos:haikyu-big-1]]
 

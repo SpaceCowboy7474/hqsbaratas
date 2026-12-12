@@ -7,6 +7,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'docs');
 const { config, produtos } = JSON.parse(fs.readFileSync(path.join(ROOT, 'produtos.json'), 'utf8'));
+const { NOMES } = require('./icones.js');
 const erros = [];
 const avisos = [];
 
@@ -20,6 +21,12 @@ for (const p of produtos) {
   if (p.preco != null && typeof p.preco !== 'number') erros.push(`${p.id}: preço tem que ser número`);
   if (p.preco == null) avisos.push(`${p.id}: sem preço (aparece "Preço na Amazon")`);
   if (!p.porque) erros.push(`${p.id}: falta o "por que ler"`);
+  if (!NOMES[p.genero]) erros.push(`${p.id}: gênero "${p.genero}" não existe (ver tools/icones.js)`);
+  // aviso com data (pré-venda, estoque) que já passou
+  for (const m of String(p.obs || '').matchAll(/(\d{2})\/(\d{2})(?:\/(\d{4}))?/g)) {
+    const ano = m[3] || p.conferido.slice(0, 4), d = new Date(`${ano}-${m[2]}-${m[1]}T12:00:00-03:00`);
+    if (/lança/.test(p.obs) && d < Date.now()) avisos.push(`${p.id}: a pré-venda já lançou (${m[0]}), atualizar o obs`);
+  }
   if (p.conferido) {
     const dias = (Date.now() - new Date(p.conferido + 'T12:00:00-03:00')) / 864e5;
     if (dias > 30) avisos.push(`${p.id}: preço conferido há ${Math.floor(dias)} dias, conferir de novo`);
@@ -47,6 +54,10 @@ for (const arq of lista) {
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) erros.push(`${nome}: precisa de exatamente um h1`);
   if (!html.includes('Como associado da Amazon')) erros.push(`${nome}: sem aviso de afiliado no rodapé`);
   if (/<img\b/.test(html)) erros.push(`${nome}: tem <img> (v1 é sem imagem)`);
+  const og = (html.match(/<meta property="og:image" content="[^"]*\/og\/([^"]+)"/) || [])[1];
+  if (!og) erros.push(`${nome}: sem og:image`);
+  else if (!fs.existsSync(path.join(OUT, 'og', og))) erros.push(`${nome}: og:image não existe (rode python tools/og.py): ${og}`);
+  if (!html.includes('twitter:card')) erros.push(`${nome}: sem twitter:card`);
 
   // links da Amazon: precisam da tag e de rel sponsored
   for (const m of html.matchAll(/<a [^>]*href="(https:\/\/www\.amazon\.com\.br[^"]*)"[^>]*>/g)) {

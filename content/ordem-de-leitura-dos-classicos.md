@@ -9,7 +9,7 @@ Clássico assusta porque parece que precisa ter lido tudo antes. Não precisa. C
 
 ## Batman: comece pelo começo
 
-Frank Miller escreveu as duas histórias mais lidas do Batman em menos de dois anos. Leia na ordem da história, não da publicação: primeiro o começo da carreira, depois o fim.
+Frank Miller escreveu duas das histórias mais conhecidas do Batman com um ano de diferença. Leia na ordem da história, não da publicação: primeiro o começo da carreira, depois o fim.
 
 [[produtos:batman-ano-um,batman-cavaleiro-das-trevas]]
 

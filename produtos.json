@@ -9,6 +9,7 @@
   "produtos": [
     {
       "id": "batman-ano-um",
+      "genero": "heroi",
       "titulo": "Batman: Ano Um",
       "edicao": "DC de bolso",
       "autor": "Frank Miller e David Mazzucchelli",
@@ -22,6 +23,7 @@
     },
     {
       "id": "batman-cavaleiro-das-trevas",
+      "genero": "heroi",
       "titulo": "Batman: O Cavaleiro das Trevas",
       "edicao": "DC de bolso",
       "autor": "Frank Miller",
@@ -35,6 +37,7 @@
     },
     {
       "id": "maus",
+      "genero": "graphic",
       "titulo": "Maus",
       "edicao": "Edição completa",
       "autor": "Art Spiegelman",
@@ -48,6 +51,7 @@
     },
     {
       "id": "persepolis",
+      "genero": "graphic",
       "titulo": "Persépolis",
       "edicao": "Completo",
       "autor": "Marjane Satrapi",
@@ -61,6 +65,7 @@
     },
     {
       "id": "turma-da-monica-lacos",
+      "genero": "leve",
       "titulo": "Turma da Mônica: Laços",
       "edicao": "Graphic MSP",
       "autor": "Vitor e Lu Cafaggi",
@@ -74,6 +79,7 @@
     },
     {
       "id": "death-note-black-1",
+      "genero": "manga",
       "titulo": "Death Note Black Edition, vol. 1",
       "edicao": "Black Edition",
       "autor": "Tsugumi Ohba e Takeshi Obata",
@@ -87,6 +93,7 @@
     },
     {
       "id": "one-piece-3em1-1",
+      "genero": "manga",
       "titulo": "One Piece 3 em 1, vol. 1",
       "edicao": "3 em 1",
       "autor": "Eiichiro Oda",
@@ -100,6 +107,7 @@
     },
     {
       "id": "haikyu-big-1",
+      "genero": "manga",
       "titulo": "Haikyu!!, vol. 1",
       "edicao": "Big",
       "autor": "Haruichi Furudate",
@@ -113,6 +121,7 @@
     },
     {
       "id": "jojolion-1",
+      "genero": "manga",
       "titulo": "JoJo's Bizarre Adventure Parte 8: JoJolion, vol. 1",
       "edicao": "Edição especial",
       "autor": "Hirohiko Araki",
@@ -126,6 +135,7 @@
     },
     {
       "id": "em-busca-de-sentido",
+      "genero": "psicologia",
       "titulo": "Em Busca de Sentido",
       "edicao": "Capa dura",
       "autor": "Viktor E. Frankl",
@@ -140,6 +150,7 @@
     },
     {
       "id": "mal-estar-na-civilizacao",
+      "genero": "psicologia",
       "titulo": "O Mal-Estar na Civilização",
       "edicao": "Grandes Ideias",
       "autor": "Sigmund Freud",
@@ -153,6 +164,7 @@
     },
     {
       "id": "pedagogia-do-oprimido",
+      "genero": "psicologia",
       "titulo": "Pedagogia do Oprimido",
       "edicao": "",
       "autor": "Paulo Freire",
@@ -166,6 +178,7 @@
     },
     {
       "id": "tornar-se-pessoa",
+      "genero": "psicologia",
       "titulo": "Tornar-se Pessoa",
       "edicao": "",
       "autor": "Carl R. Rogers",

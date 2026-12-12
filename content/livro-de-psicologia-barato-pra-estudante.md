@@ -5,7 +5,7 @@ resumo: Os clássicos da bibliografia que cabem no bolso de estudante.
 ordem: 5
 ---
 
-Bibliografia de faculdade pesa no bolso. A boa notícia é que vários clássicos da Psicologia são livros curtos, com edição barata e que você vai usar o curso inteiro.
+Bibliografia de faculdade pesa no bolso. Vários clássicos da Psicologia são livros curtos, têm edição barata e voltam a aparecer em mais de uma disciplina.
 
 ## Por onde começar
 

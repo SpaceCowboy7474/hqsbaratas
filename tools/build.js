@@ -138,7 +138,7 @@ const avisoCurto = rel => `<p class="aviso">Os links de compra são de afiliado:
 
 function pagina({ caminho, titulo, descricao, corpo, rel, classe = '', og = 'padrao', tipo = 'website', ld = null }) {
   const url = config.url + '/' + caminho;
-  const tituloDoc = caminho === '' ? `${config.site}: quadrinho, mangá e livro pelo menor preço` : `${titulo} | ${config.site}`;
+  const tituloDoc = caminho === '' ? `${config.site}: guias pra ler quadrinho, mangá e livro gastando pouco` : `${titulo} | ${config.site}`;
   return `<!doctype html>
 <html lang="pt-BR">
 <head>

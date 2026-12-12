@@ -15,11 +15,12 @@
       "autor": "Frank Miller e David Mazzucchelli",
       "editora": "Panini",
       "asin": "6525946689",
-      "preco": 39.90,
+      "preco": 39.9,
       "conferido": "2026-12-08",
       "obs": "Pré-venda, lança em 30/01/2027",
       "porque": "O primeiro ano de Bruce Wayne como Batman e de Jim Gordon na polícia de Gotham. Curto, fechado e a melhor porta de entrada pro personagem.",
-      "guias": ["ordem-de-leitura-dos-classicos"]
+      "guias": ["ordem-de-leitura-dos-classicos"],
+      "tags": ["curta", "aventura", "hq", "iniciante"]
     },
     {
       "id": "batman-cavaleiro-das-trevas",
@@ -33,7 +34,8 @@
       "conferido": "2026-12-08",
       "obs": "Estoque baixo em 08/12: só uma oferta de novo",
       "porque": "Um Batman velho volta à ativa numa Gotham pior do que a que deixou. Mudou o tom das HQs de herói nos anos 80.",
-      "guias": ["ordem-de-leitura-dos-classicos"]
+      "guias": ["ordem-de-leitura-dos-classicos"],
+      "tags": ["curta", "pesado", "hq", "experiente"]
     },
     {
       "id": "maus",
@@ -43,11 +45,12 @@
       "autor": "Art Spiegelman",
       "editora": "Quadrinhos na Cia.",
       "asin": "8535906282",
-      "preco": 43.40,
-      "precoDe": 104.90,
+      "preco": 43.4,
+      "precoDe": 104.9,
       "conferido": "2026-12-08",
       "porque": "O autor entrevista o pai, sobrevivente de Auschwitz, e desenha a história com judeus como ratos e nazistas como gatos. Ganhou um Pulitzer especial em 1992.",
-      "guias": ["ordem-de-leitura-dos-classicos", "onde-comprar-manga-e-hq-barato"]
+      "guias": ["ordem-de-leitura-dos-classicos", "onde-comprar-manga-e-hq-barato"],
+      "tags": ["curta", "pesado", "emocionante", "hq", "iniciante"]
     },
     {
       "id": "persepolis",
@@ -57,11 +60,12 @@
       "autor": "Marjane Satrapi",
       "editora": "Quadrinhos na Cia.",
       "asin": "8535911626",
-      "preco": 66.30,
-      "precoDe": 109.90,
+      "preco": 66.3,
+      "precoDe": 109.9,
       "conferido": "2026-12-08",
       "porque": "A infância e a juventude da autora no Irã da revolução de 1979 e da guerra com o Iraque. A edição completa junta os quatro volumes.",
-      "guias": ["ordem-de-leitura-dos-classicos", "box-barato-que-vale-a-pena"]
+      "guias": ["ordem-de-leitura-dos-classicos", "box-barato-que-vale-a-pena"],
+      "tags": ["curta", "emocionante", "hq", "iniciante"]
     },
     {
       "id": "turma-da-monica-lacos",
@@ -75,7 +79,8 @@
       "conferido": "2026-12-08",
       "obs": "Edição a confirmar: existe em capa graphic e em formato de bolso",
       "porque": "Cebolinha, Mônica, Cascão e Magali saem atrás do Floquinho, que sumiu. A Graphic MSP que virou filme em 2019.",
-      "guias": ["ordem-de-leitura-dos-classicos"]
+      "guias": ["ordem-de-leitura-dos-classicos"],
+      "tags": ["curta", "leve", "aventura", "hq", "iniciante"]
     },
     {
       "id": "death-note-black-1",
@@ -86,10 +91,11 @@
       "editora": "JBC",
       "asin": "8577876853",
       "preco": 42.62,
-      "precoDe": 69.90,
+      "precoDe": 69.9,
       "conferido": "2026-12-08",
       "porque": "Um estudante acha um caderno que mata quem tiver o nome escrito nele. Série fechada, e a Black Edition junta dois volumes originais em cada livro.",
-      "guias": ["box-barato-que-vale-a-pena", "como-montar-colecao-gastando-pouco"]
+      "guias": ["box-barato-que-vale-a-pena", "como-montar-colecao-gastando-pouco"],
+      "tags": ["longa", "pesado", "hq", "iniciante"]
     },
     {
       "id": "one-piece-3em1-1",
@@ -100,10 +106,11 @@
       "editora": "Panini",
       "asin": "6559604640",
       "preco": 78.99,
-      "precoDe": 99.90,
+      "precoDe": 99.9,
       "conferido": "2026-12-08",
       "porque": "Luffy quer ser rei dos piratas e monta a tripulação pelo caminho. Três volumes originais por livro: o jeito mais em conta de começar uma série longa.",
-      "guias": ["box-barato-que-vale-a-pena", "onde-comprar-manga-e-hq-barato"]
+      "guias": ["box-barato-que-vale-a-pena", "onde-comprar-manga-e-hq-barato"],
+      "tags": ["longa", "aventura", "leve", "hq", "iniciante"]
     },
     {
       "id": "haikyu-big-1",
@@ -114,10 +121,11 @@
       "editora": "JBC",
       "asin": "6555941294",
       "preco": 38.99,
-      "precoDe": 69.90,
+      "precoDe": 69.9,
       "conferido": "2026-12-08",
       "porque": "Um baixinho obcecado por vôlei entra no time do colégio. Mangá de esporte que funciona até pra quem nunca ligou pro esporte.",
-      "guias": ["onde-comprar-manga-e-hq-barato", "como-montar-colecao-gastando-pouco"]
+      "guias": ["onde-comprar-manga-e-hq-barato", "como-montar-colecao-gastando-pouco"],
+      "tags": ["longa", "emocionante", "leve", "hq", "iniciante"]
     },
     {
       "id": "jojolion-1",
@@ -127,11 +135,12 @@
       "autor": "Hirohiko Araki",
       "editora": "JBC",
       "asin": "656252668X",
-      "preco": 99.90,
+      "preco": 99.9,
       "conferido": "2026-12-08",
       "obs": "Pré-venda, lança em 15/12/2026",
       "porque": "A oitava parte de JoJo começa do zero numa cidade costeira do Japão, com um protagonista sem memória. Dá pra ler sem ter lido as anteriores.",
-      "guias": ["como-montar-colecao-gastando-pouco"]
+      "guias": ["como-montar-colecao-gastando-pouco"],
+      "tags": ["longa", "aventura", "hq", "experiente"]
     },
     {
       "id": "em-busca-de-sentido",
@@ -142,11 +151,12 @@
       "editora": "Vozes",
       "asin": "8532606261",
       "preco": 45.01,
-      "precoDe": 88.90,
+      "precoDe": 88.9,
       "conferido": "2026-12-08",
       "obs": "Também existe em capa comum (preço não conferido)",
       "porque": "Um psiquiatra conta o que viveu nos campos de concentração e apresenta a logoterapia. Curto, e aparece em muita bibliografia de introdução.",
-      "guias": ["livro-de-psicologia-barato-pra-estudante"]
+      "guias": ["livro-de-psicologia-barato-pra-estudante"],
+      "tags": ["curta", "emocionante", "texto", "iniciante"]
     },
     {
       "id": "mal-estar-na-civilizacao",
@@ -157,10 +167,11 @@
       "editora": "Penguin-Companhia",
       "asin": "8563560301",
       "preco": 37.09,
-      "precoDe": 54.90,
+      "precoDe": 54.9,
       "conferido": "2026-12-08",
       "porque": "O ensaio de 1930 em que Freud pergunta por que a vida em sociedade custa tanto ao indivíduo. Bom primeiro contato com o texto dele, sem manual no meio.",
-      "guias": ["livro-de-psicologia-barato-pra-estudante"]
+      "guias": ["livro-de-psicologia-barato-pra-estudante"],
+      "tags": ["curta", "pesado", "texto", "experiente"]
     },
     {
       "id": "pedagogia-do-oprimido",
@@ -171,10 +182,11 @@
       "editora": "Paz & Terra",
       "asin": "8577534189",
       "preco": 36.85,
-      "precoDe": 59.90,
+      "precoDe": 59.9,
       "conferido": "2026-12-08",
       "porque": "Um dos livros mais citados do mundo nas ciências humanas. Aparece em matérias de educação, psicologia escolar e social.",
-      "guias": ["livro-de-psicologia-barato-pra-estudante"]
+      "guias": ["livro-de-psicologia-barato-pra-estudante"],
+      "tags": ["curta", "pesado", "texto", "experiente"]
     },
     {
       "id": "tornar-se-pessoa",
@@ -185,10 +197,68 @@
       "editora": "WMF Martins Fontes",
       "asin": "8578270851",
       "preco": 94.41,
-      "precoDe": 104.90,
+      "precoDe": 104.9,
       "conferido": "2026-12-08",
       "porque": "A base da abordagem centrada na pessoa, escrita pelo próprio Rogers. Mais caro da lista, mas é livro de consulta pro curso inteiro.",
-      "guias": ["livro-de-psicologia-barato-pra-estudante"]
+      "guias": ["livro-de-psicologia-barato-pra-estudante"],
+      "tags": ["curta", "emocionante", "texto", "iniciante"]
+    },
+    {
+      "id": "watchmen",
+      "genero": "heroi",
+      "titulo": "Watchmen",
+      "edicao": "Edição Definitiva (capa dura)",
+      "autor": "Alan Moore e Dave Gibbons",
+      "editora": "Panini",
+      "asin": "857351549X",
+      "preco": null,
+      "conferido": "2026-12-11",
+      "obs": "Código da tiragem de 2009/2011: conferir a edição atual na página da Amazon",
+      "porque": "Heróis aposentados numa Nova York de 1985 em que os Estados Unidos ganharam a Guerra do Vietnã. Doze capítulos fechados num livro só.",
+      "guias": ["ordem-de-leitura-dos-classicos"],
+      "tags": ["curta", "pesado", "hq", "experiente"]
+    },
+    {
+      "id": "retalhos",
+      "genero": "graphic",
+      "titulo": "Retalhos",
+      "edicao": "Volume único, 592 páginas",
+      "autor": "Craig Thompson",
+      "editora": "Quadrinhos na Cia.",
+      "asin": "853591448X",
+      "preco": null,
+      "conferido": "2026-12-11",
+      "porque": "A adolescência do autor numa família religiosa do interior dos Estados Unidos e o primeiro namoro, num volume de quase 600 páginas.",
+      "guias": ["ordem-de-leitura-dos-classicos"],
+      "tags": ["curta", "emocionante", "hq", "iniciante"]
+    },
+    {
+      "id": "pluto-1",
+      "genero": "manga",
+      "titulo": "Pluto, vol. 1",
+      "edicao": "Reedição de 2024, 8 volumes",
+      "autor": "Naoki Urasawa e Takashi Nagasaki, a partir de Osamu Tezuka",
+      "editora": "Panini",
+      "asin": "6525922585",
+      "preco": null,
+      "conferido": "2026-12-11",
+      "porque": "Um robô investigador procura quem está destruindo os sete robôs mais avançados do mundo. Urasawa reescreve um arco de Astro Boy como história policial, e a série fecha em 8 volumes.",
+      "guias": ["ordem-de-leitura-dos-classicos"],
+      "tags": ["longa", "pesado", "hq", "experiente", "ficcao"]
+    },
+    {
+      "id": "uzumaki",
+      "genero": "terror",
+      "titulo": "Uzumaki",
+      "edicao": "Volume único",
+      "autor": "Junji Ito",
+      "editora": "Devir",
+      "asin": "6555140577",
+      "preco": null,
+      "conferido": "2026-12-11",
+      "porque": "Uma cidade pequena do Japão começa a ser tomada por espirais. A história inteira, que saiu em três volumes no Japão, vem num livro de cerca de 650 páginas.",
+      "guias": ["box-barato-que-vale-a-pena"],
+      "tags": ["curta", "pesado", "hq", "experiente"]
     }
   ]
 }

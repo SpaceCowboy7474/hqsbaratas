@@ -1,38 +1,114 @@
-// HQs Baratas: quiz. (A classe .js que liga a animação da estante é posta no <head>.)
+// HQs Baratas: capas com plano B e quiz. (A classe .js que liga a animação da estante é posta no <head>.)
 
+// ---------- capas: Amazon → Open Library → lombada tipográfica ----------
+(function capas() {
+  function falhou(img) {
+    var alt = img.getAttribute('data-alt');
+    if (alt && img.src !== alt) { img.src = alt; img.removeAttribute('data-alt'); return; }
+    var box = img.parentNode;
+    if (box) box.classList.add('sem-capa');
+    img.remove();
+  }
+  function confere(img) {
+    // o widget da Amazon devolve um pixel de 1x1 quando não tem capa
+    if (img.complete && img.naturalWidth > 0 && img.naturalWidth < 20) falhou(img);
+  }
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && (t.classList.contains('capa-img') || t.closest('.cc-capa,.ficha-capa'))) falhou(t);
+  }, true);
+  document.addEventListener('load', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG') confere(t);
+  }, true);
+  document.querySelectorAll('.ficha-capa img, .cc-capa img').forEach(function (img) {
+    if (img.complete) { if (img.naturalWidth === 0) falhou(img); else confere(img); }
+  });
+})();
+
+// ---------- quiz: uma pergunta por vez, pontos por resposta ----------
 (function quiz() {
   var form = document.getElementById('quiz');
   var dadosEl = document.getElementById('quiz-dados');
   if (!form || !dadosEl) return;
   var dados = JSON.parse(dadosEl.textContent);
-  var porId = {};
-  dados.produtos.forEach(function (p) { porId[p.id] = p; });
   var saida = document.getElementById('quiz-resultado');
+  var passos = Array.prototype.slice.call(form.querySelectorAll('.pergunta'));
+  var volta = document.getElementById('quiz-volta');
+  var vai = document.getElementById('quiz-vai');
+  var barra = document.getElementById('quiz-barra');
+  var atual = 0;
 
-  // tipo + tamanho + orçamento -> produto
-  function escolhe(tipo, tamanho, orc) {
-    if (tipo === 'heroi') return orc === '40' ? 'batman-ano-um' : (tamanho === 'longa' ? 'batman-ano-um' : 'batman-cavaleiro-das-trevas');
-    if (tipo === 'manga') {
-      if (tamanho === 'curta') return 'death-note-black-1';
-      return orc === '40' ? 'haikyu-big-1' : 'one-piece-3em1-1';
-    }
-    if (tipo === 'real') return (orc === '40' || tamanho === 'curta') ? 'maus' : 'persepolis';
-    return 'turma-da-monica-lacos';
+  function mostra(i) {
+    atual = i;
+    passos.forEach(function (p, k) { p.hidden = k !== i; });
+    volta.hidden = i === 0;
+    vai.textContent = i === passos.length - 1 ? 'Ver indicação' : 'Próxima';
+    barra.style.width = Math.round((i / passos.length) * 100) + '%';
+    var marcado = passos[i].querySelector('input:checked') || passos[i].querySelector('input');
+    if (marcado && document.activeElement && form.contains(document.activeElement)) marcado.focus();
+  }
+
+  // pontos: gênero pesa mais, depois clima e formato; orçamento tira pontos de quem passa do valor
+  function pontua(r) {
+    return dados.produtos.map(function (p) {
+      var t = p.tags, s = 0;
+      if (r.genero === p.genero || (r.genero === 'ficcao' && t.indexOf('ficcao') >= 0)) s += 6;
+      if (t.indexOf(r.clima) >= 0) s += 3;
+      if (r.tamanho !== 'tanto' && t.indexOf(r.tamanho) >= 0) s += 2;
+      if (r.formato !== 'tanto' && t.indexOf(r.formato) >= 0) s += 3;
+      if (r.formato !== 'tanto' && t.indexOf(r.formato) < 0) s -= 2;
+      if (r.nivel === 'iniciante' && t.indexOf('iniciante') >= 0) s += 2;
+      if (r.nivel === 'experiente' && t.indexOf('experiente') >= 0) s += 2;
+      if (r.nivel === 'meio') s += 1;
+      if (r.orcamento !== 'livre' && p.preco != null) s += p.preco <= +r.orcamento ? 2 : -3;
+      return { p: p, s: s };
+    }).sort(function (a, b) { return b.s - a.s || a.p.titulo.localeCompare(b.p.titulo); });
   }
 
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+  function capa(p) {
+    return '<div class="ficha-capa"><img class="capa-img" src="' + esc(p.capa) + '" data-alt="' + esc(p.capaAlt) + '" alt="Capa de ' + esc(p.titulo) + '" width="160" height="240">' +
+      '<div class="lombada" aria-hidden="true"><span>' + esc(p.titulo) + '</span></div></div>';
+  }
+  function ficha(p, principal) {
+    return '<article class="ficha' + (principal ? ' ficha--top' : '') + '">' + capa(p) +
+      '<div class="ficha-corpo"><p class="ficha-genero">' + esc(p.generoNome) + '</p><h3>' + esc(p.titulo) + '</h3>' +
+      '<p class="ficha-autor">' + esc(p.autor) + '</p><p class="ficha-porque">' + esc(p.porque) + '</p>' +
+      '<p class="ficha-preco ficha-preco--sem">Preço na Amazon</p>' +
+      '<a class="botao" href="' + p.link + '" rel="sponsored nofollow noopener" target="_blank">Ver na Amazon</a>' +
+      '<p class="ficha-guia">Está no guia <a href="' + dados.rel + 'guias/' + p.guia + '/">' + esc(p.guiaTitulo) + '</a>.</p></div></article>';
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var f = new FormData(form);
-    var p = porId[escolhe(f.get('tipo'), f.get('tamanho'), f.get('orcamento'))];
+    var escolha = passos[atual].querySelector('input:checked');
+    if (!escolha) { passos[atual].querySelector('input').focus(); passos[atual].classList.add('falta'); return; }
+    passos[atual].classList.remove('falta');
+    if (atual < passos.length - 1) { mostra(atual + 1); return; }
+    var f = new FormData(form), r = {};
+    ['genero', 'clima', 'tamanho', 'formato', 'nivel', 'orcamento'].forEach(function (k) { r[k] = f.get(k); });
+    var lista = pontua(r);
+    barra.style.width = '100%';
+    form.hidden = true;
     saida.innerHTML =
-      '<h2>Comece por ' + esc(p.titulo) + '</h2>' +
-      '<div class="fichas"><article class="ficha"><div class="lombada" aria-hidden="true"><span>' + esc(p.titulo) + '</span></div>' +
-      '<div class="ficha-corpo"><p class="ficha-porque">' + esc(p.porque) + '</p>' +
-      (p.preco ? '<p class="ficha-preco"><strong>' + esc(p.preco.split(' em ')[0]) + '</strong> <span>em ' + esc(p.preco.split(' em ')[1]) + '</span></p>' : '<p class="ficha-preco ficha-preco--sem">Preço na Amazon</p>') +
-      '<a class="botao" href="' + p.link + '" rel="sponsored nofollow noopener" target="_blank">Ver na Amazon</a></div></article></div>' +
-      '<p>Esse livro está no guia <a href="' + dados.rel + 'guias/' + p.guia + '/">' + esc(p.guiaTitulo) + '</a>, com outras opções.</p>';
+      '<h2>Comece por ' + esc(lista[0].p.titulo) + '</h2>' +
+      '<div class="fichas fichas--um">' + ficha(lista[0].p, true) + '</div>' +
+      '<h2 class="quiz-mais">Também combinam com você</h2>' +
+      '<div class="fichas">' + ficha(lista[1].p) + ficha(lista[2].p) + '</div>' +
+      '<p><button class="botao botao--sec" type="button" id="quiz-refaz">Refazer o quiz</button></p>';
     saida.focus();
   });
+
+  volta.addEventListener('click', function () { if (atual > 0) mostra(atual - 1); });
+  form.addEventListener('change', function () { passos[atual].classList.remove('falta'); });
+  saida.addEventListener('click', function (e) {
+    if (!e.target.closest('#quiz-refaz')) return;
+    form.reset(); form.hidden = false; saida.innerHTML = ''; mostra(0);
+    form.scrollIntoView();
+  });
+
+  form.noValidate = true; // o passo a passo confere cada pergunta; o navegador travaria nas escondidas
+  form.classList.add('quiz--passos');
+  mostra(0);
 })();

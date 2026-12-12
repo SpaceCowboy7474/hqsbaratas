@@ -7,7 +7,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'docs');
-const { config, produtos } = JSON.parse(fs.readFileSync(path.join(ROOT, 'produtos.json'), 'utf8'));
+const { config, produtos, trilhas = [] } = JSON.parse(fs.readFileSync(path.join(ROOT, 'produtos.json'), 'utf8'));
 const byId = Object.fromEntries(produtos.map(p => [p.id, p]));
 const { icone, NOMES } = require('./icones.js');
 
@@ -24,6 +24,7 @@ const capaOL = p => /^[0-9]{9}[0-9X]$/.test(p.asin) ? `https://covers.openlibrar
 const capaImg = (p, cls = 'capa-img') => `<img class="${cls}" src="${esc(capaAmz(p))}" data-alt="${esc(capaOL(p))}" alt="Capa de ${esc(p.titulo)}" loading="lazy" decoding="async" width="160" height="240" referrerpolicy="no-referrer-when-downgrade">`;
 const tituloCurto = p => p.titulo.replace(/,? vol\. 1$/, '');
 const P = config.mostrarPreco; // textos que falam de preço mudam com isso
+const fichaObra = (p, rel) => `${rel}biblioteca/${p.id}/`; // página da obra na Biblioteca
 
 function frontmatter(src) {
   const m = src.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
@@ -43,7 +44,7 @@ function preco(p) {
   return `<p class="ficha-preco"><strong>${brl(p.preco)}</strong>${de} <span>em ${dataBR(p.conferido)}</span></p>`;
 }
 
-function ficha(p) {
+function ficha(p, rel) {
   const ed = [p.editora, p.edicao].filter(Boolean).join(', ');
   return `<article class="ficha">
   <div class="ficha-capa">${capaImg(p)}<div class="lombada" aria-hidden="true"><span>${esc(p.titulo)}</span></div></div>
@@ -55,6 +56,7 @@ function ficha(p) {
     ${preco(p)}
     ${p.obs ? `<p class="ficha-obs">${esc(p.obs)}</p>` : ''}
     <a class="botao" href="${linkProduto(p)}" ${EXT}>Ver na Amazon</a>
+    ${rel != null ? `<p class="ficha-guia"><a href="${fichaObra(p, rel)}">Ficha completa na Biblioteca</a></p>` : ''}
   </div>
 </article>`;
 }
@@ -65,9 +67,8 @@ function estante(ids, rel) {
   const tons = ['a', 'b', 'c', 'a', 'd', 'b', 'a', 'c', 'b', 'd', 'a', 'c', 'b'];
   return `<div class="estante">` + ids.map((id, i) => {
     const p = byId[id];
-    const guia = p.guias[0];
     const pr = config.mostrarPreco && p.preco != null ? brl(p.preco) : '';
-    return `<a class="livro livro--${tons[i % tons.length]}" style="--h:${alturas[i % alturas.length]}%;--i:${i}" href="${rel}guias/${guia}/">
+    return `<a class="livro livro--${tons[i % tons.length]}" style="--h:${alturas[i % alturas.length]}%;--i:${i}" href="${fichaObra(p, rel)}">
       <span class="livro-titulo">${esc(p.titulo.replace(/,? vol\. 1$/, ''))}</span>
       ${pr ? `<span class="livro-preco">${pr}</span>` : ''}
     </a>`;
@@ -75,7 +76,7 @@ function estante(ids, rel) {
 }
 
 function cartaoCapa(p, rel) {
-  return `<li><a class="cc" href="${rel}guias/${p.guias[0]}/">
+  return `<li><a class="cc" href="${fichaObra(p, rel)}">
     <span class="cc-capa">${capaImg(p)}<span class="cc-lomb" aria-hidden="true">${esc(tituloCurto(p))}</span></span>
     <span class="cc-tit">${esc(tituloCurto(p))}</span><span class="cc-aut">${esc(p.autor.split(',')[0])}</span></a></li>`;
 }
@@ -115,7 +116,7 @@ function markdown(body, rel) {
       fecha();
       out.push(`<div class="fichas">${m[1].split(',').map(id => {
         if (!byId[id.trim()]) throw new Error('produto não existe: ' + id);
-        return ficha(byId[id.trim()]);
+        return ficha(byId[id.trim()], rel);
       }).join('')}</div>`);
     } else if ((m = t.match(/^## (.+)$/))) {
       fecha();
@@ -172,6 +173,7 @@ ${caminho === '404.html' ? '<meta name="robots" content="noindex">' : `<link rel
   <a class="marca" href="${rel}" aria-label="${config.site}, início">HQs <span>Baratas</span></a>
   <nav aria-label="Principal">
     <a href="${rel}#guias">Guias</a>
+    <a href="${rel}biblioteca/">Biblioteca</a>
     <a href="${rel}quiz/">Qual ler primeiro?</a>
   </nav>
 </header>
@@ -257,11 +259,92 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
   grava(slug, pagina({ caminho: `${slug}/`, titulo: meta.titulo, descricao: meta.descricao, corpo, rel }));
 }
 
+// Biblioteca: uma página com todas as obras (filtro em site.js) e uma página por obra
+{
+  const rel = '../';
+  const nivel = p => (p.tags || []).includes('iniciante') ? 'comecar' : 'aprofundar';
+  const generosUsados = Object.keys(NOMES).filter(g => produtos.some(p => p.genero === g));
+  const cartao = p => `<li data-genero="${p.genero}" data-nivel="${nivel(p)}"><a class="cc" href="${p.id}/">
+    <span class="cc-capa">${capaImg(p)}<span class="cc-lomb" aria-hidden="true">${esc(tituloCurto(p))}</span></span>
+    <span class="cc-tit">${esc(tituloCurto(p))}</span><span class="cc-aut">${esc(p.autor.split(',')[0])}</span></a></li>`;
+  const trilhaHtml = (t, atual, relObra) => `<ol class="trilha">${t.ids.map(id => { const o = byId[id];
+    return id === atual ? `<li aria-current="true"><strong>${esc(tituloCurto(o))}</strong></li>` : `<li><a href="${relObra}${id}/">${esc(tituloCurto(o))}</a></li>`; }).join('')}</ol>`;
+  const corpo = `<article class="guia biblioteca">
+  <header class="guia-cabeca">
+    ${icone('graphic', 'icone icone--g')}
+    <h1>Biblioteca</h1>
+    <p class="guia-linha-fina">${produtos.length} obras pra ler gastando pouco: quadrinho, mangá e livro. Cada uma tem ficha com edição e ordem de leitura.</p>
+    ${avisoCurto(rel)}
+  </header>
+  <div class="filtros" id="filtros" hidden>
+    <p class="filtros-rot" id="f-gen">Gênero</p>
+    <div class="filtros-linha" role="group" aria-labelledby="f-gen">
+      <button type="button" class="filtro" data-f="genero" data-v="" aria-pressed="true">Todos</button>
+      ${generosUsados.map(g => `<button type="button" class="filtro" data-f="genero" data-v="${g}" aria-pressed="false">${esc(NOMES[g])}</button>`).join('')}
+    </div>
+    <p class="filtros-rot" id="f-niv">Pra quem</p>
+    <div class="filtros-linha" role="group" aria-labelledby="f-niv">
+      <button type="button" class="filtro" data-f="nivel" data-v="" aria-pressed="true">Tanto faz</button>
+      <button type="button" class="filtro" data-f="nivel" data-v="comecar" aria-pressed="false">Pra começar</button>
+      <button type="button" class="filtro" data-f="nivel" data-v="aprofundar" aria-pressed="false">Pra aprofundar</button>
+    </div>
+    <p class="filtros-conta" id="filtros-conta" aria-live="polite"></p>
+  </div>
+  <ul class="capas capas--grade" id="acervo">${produtos.map(cartao).join('')}</ul>
+  <section class="trilhas" aria-labelledby="t-trilhas">
+    <h2 id="t-trilhas">Ordens de leitura</h2>
+    ${trilhas.map(t => `<h3>${esc(t.nome)}</h3>${trilhaHtml(t, null, '')}`).join('')}
+  </section>
+</article>`;
+  grava('biblioteca', pagina({ caminho: 'biblioteca/', titulo: 'Biblioteca', descricao: `As ${produtos.length} obras do HQs Baratas: quadrinho, mangá e livro com edição, ordem de leitura e link pra Amazon.`, corpo, rel, classe: 'p-biblioteca', og: 'biblioteca' }));
+
+  for (const p of produtos) {
+    const r = '../../';
+    const ed = [p.editora, p.edicao].filter(Boolean).join(', ');
+    const minhas = trilhas.filter(t => t.ids.includes(p.id));
+    const nosGuias = (p.guias || []).map(g => guias.find(x => x.slug === g)).filter(Boolean);
+    const corpo = `<article class="guia obra">
+  <header class="guia-cabeca">
+    <p class="guia-volta"><a href="${r}biblioteca/">Biblioteca</a></p>
+    <p class="ficha-genero">${icone(p.genero, 'icone icone--p')}${esc(NOMES[p.genero])}</p>
+    <h1>${esc(tituloCurto(p))}</h1>
+    <p class="guia-linha-fina">${esc(p.autor)}</p>
+    ${avisoCurto(r)}
+  </header>
+  <div class="obra-topo">
+    <div class="ficha-capa">${capaImg(p)}<div class="lombada" aria-hidden="true"><span>${esc(p.titulo)}</span></div></div>
+    <div class="obra-compra">
+      <p class="obra-ed"><span>Melhor edição</span> ${esc(ed)}</p>
+      ${preco(p)}
+      ${p.obs ? `<p class="ficha-obs">${esc(p.obs)}</p>` : ''}
+      <a class="botao" href="${linkProduto(p)}" ${EXT}>Ver na Amazon</a>
+    </div>
+  </div>
+  <div class="texto">
+    <h2>Por que ler</h2>
+    <p>${esc(p.porque)}</p>
+    ${p.leitura ? `<h2>Como ler</h2><p>${esc(p.leitura)}</p>` : ''}
+    ${minhas.map(t => `<h2>Ordem de leitura: ${esc(t.nome.toLowerCase())}</h2>${trilhaHtml(t, p.id, r + 'biblioteca/')}`).join('')}
+    ${nosGuias.length ? `<h2>Nos guias</h2><ul>${nosGuias.map(g => `<li><a href="${r}guias/${g.slug}/">${esc(g.meta.titulo)}</a></li>`).join('')}</ul>` : ''}
+  </div>
+  <aside class="guia-fim">
+    ${(() => { const mais = produtos.filter(o => o.genero === p.genero && o !== p); return mais.length ? `<h2>Mais obras: ${esc(NOMES[p.genero])}</h2>
+    <ul class="capas">${mais.map(o => cartaoCapa(o, r)).join('')}</ul>` : ''; })()}
+    <p><a href="${r}biblioteca/">Ver todas as obras</a></p>
+  </aside>
+</article>`;
+    const desc = `${tituloCurto(p)}, de ${p.autor}: por que ler, ${p.leitura || minhas.length ? 'ordem de leitura, ' : ''}melhor edição e link pra Amazon.`;
+    const ld = { '@context': 'https://schema.org', '@type': 'Book', name: tituloCurto(p), author: p.autor, inLanguage: 'pt-BR',
+      publisher: p.editora, ...(/^[0-9]{9}[0-9X]$/.test(p.asin) ? { isbn: p.asin } : {}), url: `${config.url}/biblioteca/${p.id}/` };
+    grava(`biblioteca/${p.id}`, pagina({ caminho: `biblioteca/${p.id}/`, titulo: `${tituloCurto(p)}: por que ler e qual edição`, descricao: desc, corpo, rel: r, classe: 'p-obra', og: 'biblioteca', ld }));
+  }
+}
+
 // quiz: 6 perguntas, uma por vez; cada resposta dá pontos pros livros que combinam (site.js)
 {
   const rel = '../';
-  const dados = produtos.map(p => ({ id: p.id, titulo: p.titulo, autor: p.autor, porque: p.porque, link: linkProduto(p), guia: p.guias[0],
-    guiaTitulo: guias.find(g => g.slug === p.guias[0]).meta.titulo, genero: p.genero, generoNome: NOMES[p.genero], tags: p.tags || [],
+  const dados = produtos.map(p => ({ id: p.id, titulo: p.titulo, autor: p.autor, porque: p.porque, link: linkProduto(p), obra: `biblioteca/${p.id}/`,
+    guia: p.guias[0] || null, guiaTitulo: p.guias[0] ? guias.find(g => g.slug === p.guias[0]).meta.titulo : null, genero: p.genero, generoNome: NOMES[p.genero], tags: p.tags || [],
     faixa: p.preco == null ? null : p.preco <= 40 ? 40 : p.preco <= 80 ? 80 : 999, capa: capaAmz(p), capaAlt: capaOL(p) }));
   const PERG = [
     ['genero', 'Que tipo de história você quer?', [['heroi', 'Herói e ação'], ['manga', 'Mangá'], ['graphic', 'História real, contada em quadrinho'], ['terror', 'Terror'], ['ficcao', 'Ficção científica'], ['psicologia', 'Psicologia e comportamento'], ['leve', 'Algo leve, pra qualquer idade']]],
@@ -314,7 +397,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
 <section class="prateleira" aria-labelledby="t-estante">
   <h2 id="t-estante" class="visualmente-oculto">Livros dos guias</h2>
   ${estante(ordemEstante, rel)}
-  <p class="prateleira-legenda">${P ? `Os livros dos guias, com o preço de ${dataBR(config.dataConferencia)}.` : 'Os livros dos guias.'} Toque num deles pra ver o guia.</p>
+  <p class="prateleira-legenda">${P ? `Os livros dos guias, com o preço de ${dataBR(config.dataConferencia)}.` : 'Os livros dos guias.'} Toque num deles pra ver a ficha.</p>
 </section>
 <section class="guias" id="guias" aria-labelledby="t-guias">
   <h2 id="t-guias">Guias</h2>
@@ -322,7 +405,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
 </section>
 <section class="generos" aria-labelledby="t-generos">
   <h2 id="t-generos">Por gênero</h2>
-  ${['heroi', 'manga', 'graphic', 'terror', 'psicologia', 'leve'].map(g => { const ps = produtos.filter(p => p.genero === g); return ps.length ? `<div class="genero">
+  ${['heroi', 'manga', 'graphic', 'terror', 'ficcao-cientifica', 'psicologia', 'leve'].map(g => { const ps = produtos.filter(p => p.genero === g); return ps.length ? `<div class="genero">
     <h3>${icone(g, 'icone icone--p')}${esc(NOMES[g])} <span>${ps.length} ${ps.length > 1 ? 'livros' : 'livro'}</span></h3>
     <ul class="capas">${ps.map(p => cartaoCapa(p, rel)).join('')}</ul>
   </div>` : ''; }).join('')}
@@ -332,6 +415,11 @@ ${(() => { const ps = produtos.filter(p => p.preco != null && p.preco <= 50).sor
   <p class="generos-linha">Os livros mais em conta dos guias na última conferência, do mais barato pro mais caro. O preço muda, então confira na Amazon.</p>
   <ul class="capas">${ps.map(p => cartaoCapa(p, rel)).join('')}</ul>
 </section>` : ''; })()}
+<section class="chamada-quiz">
+  <h2>Biblioteca</h2>
+  <p>As ${produtos.length} obras do site numa página só, com filtro por gênero e ordem de leitura.</p>
+  <a class="botao" href="biblioteca/">Abrir a Biblioteca</a>
+</section>
 <section class="chamada-quiz">
   <h2>Não sabe por onde começar?</h2>
   <p>Seis perguntas e o quiz indica uma primeira leitura, com mais duas opções e a capa de cada uma.</p>
@@ -351,7 +439,7 @@ ${avisoCurto(rel)}`;
 }
 
 // sitemap, robots, feed
-const urls = ['', 'quiz/', 'sobre/', 'afiliados/', 'privacidade/', ...guias.map(g => `guias/${g.slug}/`)];
+const urls = ['', 'quiz/', 'biblioteca/', 'sobre/', 'afiliados/', 'privacidade/', ...guias.map(g => `guias/${g.slug}/`), ...produtos.map(p => `biblioteca/${p.id}/`)];
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${config.url}/${u}</loc><lastmod>${config.dataConferencia}</lastmod></url>`).join('\n')}

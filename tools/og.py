@@ -24,7 +24,8 @@ def icone(nome):
 
 PAGINAS = [('padrao', 'Quadrinho, mangá e livro sem gastar muito.', 'Guias pra escolher o que ler e qual edição sai mais em conta.', None),
            ('capa', 'Quadrinho, mangá e livro sem gastar muito.', 'Guias pra escolher o que ler e qual edição sai mais em conta.', None),
-           ('quiz', 'Qual HQ ler primeiro?', 'Seis perguntas e três leituras que cabem no bolso.', 'manga')]
+           ('quiz', 'Qual HQ ler primeiro?', 'Seis perguntas e três leituras que cabem no bolso.', 'manga'),
+           ('biblioteca', 'Biblioteca', 'Quadrinho, mangá e livro com edição e ordem de leitura.', 'graphic')]
 for f in sorted(os.listdir(os.path.join(ROOT, 'content'))):
     if f.endswith('.md'):
         m = frontmatter(os.path.join(ROOT, 'content', f))

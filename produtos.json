@@ -243,7 +243,8 @@
       "conferido": "2026-12-11",
       "porque": "Um robô investigador procura quem está destruindo os sete robôs mais avançados do mundo. Urasawa reescreve um arco de Astro Boy como história policial, e a série fecha em 8 volumes.",
       "guias": ["ordem-de-leitura-dos-classicos"],
-      "tags": ["longa", "pesado", "hq", "experiente", "ficcao"]
+      "tags": ["longa", "pesado", "hq", "experiente", "ficcao"],
+      "leitura": "Oito volumes, em ordem. Não precisa ter lido Astro Boy."
     },
     {
       "id": "uzumaki",
@@ -258,6 +259,144 @@
       "porque": "Uma cidade pequena do Japão começa a ser tomada por espirais. A história inteira, que saiu em três volumes no Japão, vem num livro de cerca de 650 páginas.",
       "guias": ["box-barato-que-vale-a-pena"],
       "tags": ["curta", "pesado", "hq", "experiente"]
+    },
+    {
+      "id": "batman-longo-dia-das-bruxas",
+      "genero": "heroi",
+      "titulo": "Batman: O Longo Dia das Bruxas",
+      "edicao": "Edição Definitiva (capa dura)",
+      "autor": "Jeph Loeb e Tim Sale",
+      "editora": "Panini",
+      "asin": "8573514353",
+      "preco": null,
+      "conferido": "2026-12-12",
+      "obs": "Às vezes aparece esgotada. A edição Batman Noir, em preto e branco, tem a mesma história.",
+      "porque": "Um assassino mata um mafioso por feriado durante um ano, no começo da carreira de Batman, Gordon e Harvey Dent. Continua de onde Ano Um para.",
+      "leitura": "Leia depois de Batman: Ano Um. A continuação é Batman: Vitória Sombria.",
+      "guias": [],
+      "tags": ["curta", "pesado", "aventura", "hq", "iniciante"]
+    },
+    {
+      "id": "daytripper",
+      "genero": "graphic",
+      "titulo": "Daytripper",
+      "edicao": "Volume único, capa dura",
+      "autor": "Fábio Moon e Gabriel Bá",
+      "editora": "Panini",
+      "asin": "8573517719",
+      "preco": null,
+      "conferido": "2026-12-12",
+      "porque": "Cada capítulo é um dia da vida de Brás, escritor de obituários, e termina com a morte dele. Ganhou o Eisner de 2011 e foi feito por dois paulistanos.",
+      "guias": [],
+      "tags": ["curta", "emocionante", "hq", "iniciante"]
+    },
+    {
+      "id": "monster-1",
+      "genero": "manga",
+      "titulo": "Monster Kanzenban, vol. 1",
+      "edicao": "Kanzenban (capa dura)",
+      "autor": "Naoki Urasawa",
+      "editora": "Panini",
+      "asin": "8542627199",
+      "preco": null,
+      "conferido": "2026-12-12",
+      "porque": "Um cirurgião japonês na Alemanha salva a vida de um menino que cresce e vira assassino. Suspense que fecha a história no fim da série.",
+      "leitura": "Siga a numeração a partir do vol. 1. Cada volume da edição Kanzenban junta dois do original.",
+      "guias": [],
+      "tags": ["longa", "pesado", "hq", "experiente"]
+    },
+    {
+      "id": "berserk-1",
+      "genero": "manga",
+      "titulo": "Berserk, vol. 1",
+      "edicao": "Edição de luxo",
+      "autor": "Kentaro Miura",
+      "editora": "Panini",
+      "asin": "8542617096",
+      "preco": null,
+      "conferido": "2026-12-12",
+      "porque": "Fantasia sombria e violenta, longa e sem final do autor: a série continua com outro roteirista. Vale começar pelo vol. 1 e decidir.",
+      "leitura": "Comece pelo vol. 1 e siga a numeração. A série ainda não terminou.",
+      "guias": [],
+      "tags": ["longa", "pesado", "aventura", "hq", "experiente"]
+    },
+    {
+      "id": "akira-1",
+      "genero": "ficcao-cientifica",
+      "titulo": "Akira, vol. 1",
+      "edicao": "6 volumes",
+      "autor": "Katsuhiro Otomo",
+      "editora": "JBC",
+      "asin": "8545702876",
+      "preco": null,
+      "conferido": "2026-12-12",
+      "porque": "Neo-Tóquio depois da Terceira Guerra, dois amigos de gangue e um poder que o governo esconde. O filme de 1988 é só parte da história.",
+      "leitura": "Seis volumes grandes, em ordem. Dá pra ler sem ter visto o filme.",
+      "guias": [],
+      "tags": ["longa", "aventura", "pesado", "hq", "experiente", "ficcao"]
+    },
+    {
+      "id": "neuromancer",
+      "genero": "ficcao-cientifica",
+      "titulo": "Neuromancer",
+      "edicao": "Capa comum",
+      "autor": "William Gibson",
+      "editora": "Aleph",
+      "asin": "8576573008",
+      "preco": null,
+      "conferido": "2026-12-12",
+      "porque": "O romance de 1984 que deu nome ao cyberpunk. Foi o primeiro a ganhar o Hugo, o Nebula e o Philip K. Dick.",
+      "leitura": "Primeiro livro da Trilogia do Sprawl. Depois vêm Count Zero e Mona Lisa Overdrive.",
+      "guias": [],
+      "tags": ["curta", "pesado", "texto", "experiente", "ficcao"]
+    },
+    {
+      "id": "homem-e-seus-simbolos",
+      "genero": "psicologia",
+      "titulo": "O Homem e Seus Símbolos",
+      "edicao": "Capa comum",
+      "autor": "Carl G. Jung (org.)",
+      "editora": "HarperCollins",
+      "asin": "8569809638",
+      "preco": null,
+      "conferido": "2026-12-12",
+      "porque": "O livro de Jung escrito pra quem não é da área, com muitas figuras. Porta de entrada pra psicologia analítica.",
+      "guias": [],
+      "tags": ["curta", "pesado", "texto", "iniciante"]
+    },
+    {
+      "id": "astronauta-magnetar",
+      "genero": "leve",
+      "titulo": "Astronauta: Magnetar",
+      "edicao": "Graphic MSP (capa comum)",
+      "autor": "Danilo Beyruth",
+      "editora": "Panini",
+      "asin": "8565484424",
+      "preco": null,
+      "conferido": "2026-12-12",
+      "obs": "Também existe em capa dura (ISBN 8565484416).",
+      "porque": "O Astronauta de Mauricio de Sousa fica preso no espaço depois de um acidente com a nave, sozinho e sem comunicação. Foi o primeiro álbum da linha Graphic MSP.",
+      "leitura": "Primeiro da série do Astronauta na Graphic MSP. Depois vêm Singularidade, Assimetria, Entropia, Parallax e Convergência.",
+      "guias": [],
+      "tags": ["curta", "aventura", "emocionante", "hq", "iniciante", "ficcao"]
+    }
+  ],
+  "trilhas": [
+    {
+      "nome": "Herói",
+      "ids": ["batman-ano-um", "batman-longo-dia-das-bruxas", "batman-cavaleiro-das-trevas", "watchmen"]
+    },
+    {
+      "nome": "Graphic novel",
+      "ids": ["maus", "persepolis", "retalhos", "daytripper"]
+    },
+    {
+      "nome": "Mangá adulto",
+      "ids": ["death-note-black-1", "pluto-1", "monster-1", "berserk-1"]
+    },
+    {
+      "nome": "Ficção científica",
+      "ids": ["astronauta-magnetar", "akira-1", "neuromancer"]
     }
   ]
 }

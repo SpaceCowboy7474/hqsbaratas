@@ -41,4 +41,5 @@ Edição especial e capa dura custam mais. Valem pra obra que você vai reler e 
 
 ## Pra se aprofundar
 
-- [Vídeos sobre colecionar quadrinhos no YouTube](https://www.youtube.com/results?search_query=como+come%C3%A7ar+cole%C3%A7%C3%A3o+de+mang%C3%A1)
+- [Quadrinhos na Sarjeta](https://www.youtube.com/channel/UC34RhwFiRdaXbWokrVPnmhw), canal de análise de quadrinhos
+- [Ilha Kaijuu](https://www.youtube.com/@ilhakaijuu), canal de crítica de quadrinhos e mangá

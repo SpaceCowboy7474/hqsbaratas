@@ -20,7 +20,8 @@ const linkBusca = q => `https://www.amazon.com.br/s?k=${encodeURIComponent(q)}&t
 const EXT = 'rel="sponsored nofollow noopener" target="_blank"';
 // capas: 1º a imagem do Amazon Associados (formato SiteStripe), 2º Open Library pelo ISBN, 3º a lombada tipográfica (site.js troca na hora)
 const capaAmz = p => p.capa || `https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=${p.asin}&Format=_SL250_&ID=AsinImage&MarketPlace=BR&ServiceVersion=20070822&WS=1&tag=${config.tag}`;
-const capaOL = p => /^[0-9]{9}[0-9X]$/.test(p.asin) ? `https://covers.openlibrary.org/b/isbn/${p.asin}-M.jpg?default=false` : '';
+const capaOL = p => [/^[0-9]{9}[0-9X]$/.test(p.asin) ? `https://covers.openlibrary.org/b/isbn/${p.asin}-M.jpg?default=false` : '',
+  `https://m.media-amazon.com/images/P/${p.asin}.01._SCRMZZZZZZ_SX500_.jpg`].filter(Boolean).join(' '); // 2º e 3º planos: Open Library e a capa da Amazon pelo código
 const capaImg = (p, cls = 'capa-img') => `<img class="${cls}" src="${esc(capaAmz(p))}" data-alt="${esc(capaOL(p))}" alt="Capa de ${esc(p.titulo)}" loading="lazy" decoding="async" width="160" height="240" referrerpolicy="no-referrer-when-downgrade">`;
 const tituloCurto = p => p.titulo.replace(/,? vol\. 1$/, '');
 const P = config.mostrarPreco; // textos que falam de preço mudam com isso

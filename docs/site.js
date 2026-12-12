@@ -1,10 +1,11 @@
 // HQs Baratas: capas com plano B e quiz. (A classe .js que liga a animação da estante é posta no <head>.)
 
-// ---------- capas: Amazon → Open Library → lombada tipográfica ----------
+// ---------- capas: Amazon (Associados) → Open Library → Amazon pelo código → lombada tipográfica ----------
 (function capas() {
   function falhou(img) {
-    var alt = img.getAttribute('data-alt');
-    if (alt && img.src !== alt) { img.src = alt; img.removeAttribute('data-alt'); return; }
+    // data-alt guarda as próximas tentativas, separadas por espaço
+    var fila = (img.getAttribute('data-alt') || '').split(' ').filter(Boolean);
+    if (fila.length) { img.setAttribute('data-alt', fila.slice(1).join(' ')); img.src = fila[0]; return; }
     var box = img.parentNode;
     if (box) box.classList.add('sem-capa');
     img.remove();

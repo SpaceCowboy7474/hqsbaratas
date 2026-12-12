@@ -1,0 +1,20 @@
+{
+  "extraKnownMarketplaces": {
+    "addy-web-quality-skills": {
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/web-quality-skills"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "web-quality-skills@addy-web-quality-skills": true,
+    "impeccable@impeccable": true
+  }
+}

@@ -23,3 +23,7 @@ Site estático de guias pra ler quadrinho, mangá e livro gastando pouco. Meta: 
 - Sem imagem gerada por IA. Capa de livro só da Amazon (imagem do Associados, formato SiteStripe) ou do Open Library, nunca salva no repositório. Se não carregar, o site mostra a lombada tipográfica (src/site.js). Campo `capa` no produtos.json fixa uma capa à mão.
 - Quiz: cada produto tem `tags` (curta/longa, pesado/aventura/emocionante/leve, hq/texto, iniciante/experiente, ficcao) que somam pontos no quiz (src/site.js). Produto novo precisa de tags.
 - Nunca push direto na `main`: branch `claude/<assunto>` + PR. Muse revisa, Lucas aprova.
+
+## Skills do projeto (`.claude/settings.json`)
+- **web-quality-skills** (addyosmani): auditoria de SEO, performance, acessibilidade e boas práticas antes de PR.
+- **impeccable** (pbakaus): design e revisão contra cara de IA (`/impeccable audit`, `critique`, `polish`). Roda um script automático no começo da sessão e depois de cada edição (aprovado pelo Lucas em 11/12). Falta rodar `/impeccable init` uma vez com o Lucas pra gerar o `PRODUCT.md`; o `DESIGN.md` daqui continua valendo.

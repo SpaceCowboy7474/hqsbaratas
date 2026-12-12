@@ -363,6 +363,22 @@
       "porque": "O livro de Jung escrito pra quem não é da área, com muitas figuras. Porta de entrada pra psicologia analítica.",
       "guias": [],
       "tags": ["curta", "pesado", "texto", "iniciante"]
+    },
+    {
+      "id": "astronauta-magnetar",
+      "genero": "leve",
+      "titulo": "Astronauta: Magnetar",
+      "edicao": "Graphic MSP (capa comum)",
+      "autor": "Danilo Beyruth",
+      "editora": "Panini",
+      "asin": "8565484424",
+      "preco": null,
+      "conferido": "2026-12-12",
+      "obs": "Também existe em capa dura (ISBN 8565484416).",
+      "porque": "O Astronauta de Mauricio de Sousa fica preso no espaço depois de um acidente com a nave, sozinho e sem comunicação. Foi o primeiro álbum da linha Graphic MSP.",
+      "leitura": "Primeiro da série do Astronauta na Graphic MSP. Depois vêm Singularidade, Assimetria, Entropia, Parallax e Convergência.",
+      "guias": [],
+      "tags": ["curta", "aventura", "emocionante", "hq", "iniciante", "ficcao"]
     }
   ],
   "trilhas": [

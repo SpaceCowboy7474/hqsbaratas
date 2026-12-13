@@ -346,3 +346,10 @@ li:nth-child(odd) > a > .cc-capa.sem-capa .cc-lomb { color: var(--tinta); }
 .p-inicio .prateleira { margin-top: 0; }
 /* lombada clara que tinha a mesma cor da parede vira o papel claro, pra não sumir */
 .p-inicio .livro--b { --fundo: var(--papel); }
+
+/* fileiras de capas que rolam pro lado: barra de rolagem fina, na cor do fio (13/12) */
+.capas { scrollbar-width: thin; scrollbar-color: var(--linha) transparent; }
+.capas::-webkit-scrollbar { height: 4px; }
+.capas::-webkit-scrollbar-track { background: transparent; }
+.capas::-webkit-scrollbar-thumb { background: var(--linha); border-radius: 2px; }
+.capas:hover::-webkit-scrollbar-thumb { background: var(--cinza); }

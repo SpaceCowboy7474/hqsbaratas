@@ -59,7 +59,7 @@ for (const arq of lista) {
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) erros.push(`${nome}: precisa de exatamente um h1`);
   if (!html.includes('Como associado da Amazon')) erros.push(`${nome}: sem aviso de afiliado no rodapé`);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) { if (!/ src="https:\/\/(ws-na\.amazon-adsystem\.com|covers\.openlibrary\.org)\//.test(m[0])) erros.push(`${nome}: imagem fora da Amazon\/Open Library: ${m[0].slice(0, 80)}`); if (!/ alt="[^"]+"/.test(m[0])) erros.push(`${nome}: imagem sem alt`); }
-  const og = (html.match(/<meta property="og:image" content="[^"]*\/og\/([^"]+)"/) || [])[1];
+  const og = (html.match(/<meta property="og:image" content="[^"]*\/og\/([^"?]+)(?:\?v=[0-9a-f]+)?"/) || [])[1];
   if (!og) erros.push(`${nome}: sem og:image`);
   else if (!fs.existsSync(path.join(OUT, 'og', og))) erros.push(`${nome}: og:image não existe (rode python tools/og.py): ${og}`);
   if (!html.includes('twitter:card')) erros.push(`${nome}: sem twitter:card`);

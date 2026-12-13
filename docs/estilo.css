@@ -472,14 +472,79 @@ li:nth-child(odd) > a > .cc-capa.sem-capa .cc-lomb { color: var(--parede-tinta);
 .quiz-progresso span { background: var(--parede); }
 .filtro[aria-pressed="true"] { background: var(--parede); border-color: var(--parede); }
 
-/* biblioteca: a cada 7 obras, uma vira destaque deitado (capa grande + título grande), pra grade não parecer loja */
-.capas--grade { grid-auto-flow: row dense; }
+/* ===== Biblioteca no sebo de noite (13/12): parede verde, obras em pé na estante, filtro de etiqueta ===== */
+body.p-biblioteca { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), var(--parede); color: var(--parede-tinta); }
+.p-biblioteca .topo { border-bottom-color: rgba(244, 236, 220, .14); }
+.p-biblioteca .marca, .p-biblioteca .topo nav a, .p-biblioteca .rodape nav a, .p-biblioteca .rodape .marca { color: var(--parede-tinta); }
+.p-biblioteca .topo nav a:hover { color: var(--etiqueta); }
+.p-biblioteca .marca-simbolo path:first-child { fill: var(--etiqueta); }
+.p-biblioteca .marca-simbolo circle { fill: var(--parede); }
+.p-biblioteca .marca-simbolo path:last-child { stroke: var(--parede); }
+.p-biblioteca .rodape { color: var(--parede-cinza); border-top-color: rgba(244, 236, 220, .14); }
+.p-biblioteca a { color: var(--etiqueta); }
+.p-biblioteca a:hover { color: var(--parede-tinta); }
+.p-biblioteca :focus-visible { outline-color: var(--etiqueta); }
+.p-biblioteca .icone--g { color: var(--parede-tinta); }
+.p-biblioteca .guia-cabeca h1 { border-top-color: var(--etiqueta); }
+.p-biblioteca .guia-linha-fina, .p-biblioteca .aviso { color: var(--parede-cinza); }
+
+/* filtro: palavra solta na parede; o escolhido vira etiqueta de sebo (amarela, com furo). Nada de caixa nem pílula */
+.p-biblioteca .filtros-rot { color: var(--parede-cinza); font-weight: 700; }
+.p-biblioteca .filtros-linha { gap: .15rem .35rem; }
+.p-biblioteca .filtro { position: relative; border: 0; border-radius: 2px; background: none; color: var(--parede-tinta); font: 700 .9375rem/1 var(--ui); padding: .6rem .75rem; text-decoration: underline; text-decoration-color: rgba(244, 236, 220, .35); text-underline-offset: .3em; }
+.p-biblioteca .filtro:hover { color: var(--etiqueta); text-decoration-color: currentColor; }
+.p-biblioteca .filtro[aria-pressed="true"] { background: var(--etiqueta); color: var(--tinta); text-decoration: none; padding-left: 1.45rem; border-radius: 2px 4px 4px 2px; clip-path: polygon(.55rem 0, 100% 0, 100% 100%, .55rem 100%, 0 50%); }
+.p-biblioteca .filtro[aria-pressed="true"]::before { content: ""; position: absolute; left: .7rem; top: 50%; width: .4rem; height: .4rem; margin-top: -.2rem; border-radius: 50%; background: var(--parede); }
+.p-biblioteca .filtro:focus-visible { outline-color: var(--etiqueta); }
+.p-biblioteca .filtros-conta { color: var(--parede-cinza); }
+
+/* acervo: cada fileira é uma tábua; a capa fica em pé na madeira e o nome embaixo, como etiqueta de prateleira */
+.capas--grade { grid-auto-flow: row dense; column-gap: 1.25rem; row-gap: 2.6rem; margin-top: 1.5rem; padding-bottom: 1rem; }
+.p-biblioteca .capas--grade > li { position: relative; container-type: inline-size; }
+.p-biblioteca .capas--grade > li::before { content: ""; position: absolute; z-index: 0; left: -.65rem; right: -.65rem; top: calc(100cqw * 1.5); height: 10px; background: var(--madeira); box-shadow: 0 8px 0 var(--madeira-frente), 0 18px 16px rgba(0, 0, 0, .35); pointer-events: none; }
+.p-biblioteca .cc { position: relative; z-index: 1; color: var(--parede-tinta); gap: .3rem; }
+.p-biblioteca .cc-capa { box-shadow: 5px 0 0 rgba(0, 0, 0, .28); margin-bottom: 1.6rem; }
+.p-biblioteca .cc-tit { color: var(--parede-tinta); }
+.p-biblioteca .cc-aut { color: var(--parede-cinza); }
+.p-biblioteca .cc:hover .cc-tit, .p-biblioteca .cc:focus-visible .cc-tit { color: var(--etiqueta); }
+.p-biblioteca li:nth-child(4n+2) > a > .cc-capa.sem-capa, .p-biblioteca li:nth-child(4n) > a > .cc-capa.sem-capa { background: var(--tinta); }
+.cc-porque { display: none; }
+
+/* destaque (1 a cada 7 obras): ocupa 2 colunas; capa do tamanho das outras, e do lado uma etiqueta, o título grande e o "por que ler" */
 .capas--grade > li:nth-child(7n+1):not([hidden]) { grid-column: span 2; }
-.capas--grade > li:nth-child(7n+1) .cc { flex-direction: row; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
-.capas--grade > li:nth-child(7n+1) .cc-capa { width: 9.5rem; flex: none; }
-.capas--grade > li:nth-child(7n+1) .cc-tit { font-size: 1.35rem; font-weight: 800; line-height: 1.1; flex: 1 1 6rem; }
-.capas--grade > li:nth-child(7n+1) .cc-aut { flex-basis: 100%; margin-left: 10.5rem; margin-top: -.6rem; }
-@media (max-width: 30rem) { .capas--grade > li:nth-child(7n+1) .cc-capa { width: 7.5rem; } .capas--grade > li:nth-child(7n+1) .cc-aut { margin-left: 8.5rem; } }
+/* destaque (1 a cada 7 obras): ocupa 2 colunas. Do lado da capa, uma etiqueta de sebo amarela da mesma altura, pendurada na estante: título, autor e por que ler */
+.capas--grade > li:nth-child(7n+1) .cc { --alt: calc((100cqw - 1.25rem) / 2 * 1.5); display: grid; grid-template-columns: calc((100% - 1.25rem) / 2) minmax(0, 1fr); grid-template-areas: "capa tit" "capa aut" "capa por"; grid-template-rows: auto auto minmax(0, 1fr); column-gap: 1.25rem; height: var(--alt); align-items: start; }
+.capas--grade > li:nth-child(7n+1) .cc::before { content: ""; grid-area: 1 / 2 / 4 / 3; align-self: stretch; z-index: -1; background: radial-gradient(circle at 50% .9rem, var(--parede) .3rem, transparent .33rem), var(--etiqueta); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); border-radius: 3px; box-shadow: 5px 0 0 rgba(0, 0, 0, .28); }
+.capas--grade > li:nth-child(7n+1) .cc-capa { grid-area: capa; width: 100%; margin-bottom: 0; }
+.p-biblioteca .capas--grade > li:nth-child(7n+1) { margin-bottom: 1.6rem; }
+.p-biblioteca .capas--grade > li:nth-child(7n+1)::before { top: calc((100cqw - 1.25rem) / 2 * 1.5); }
+.capas--grade > li:nth-child(7n+1) .cc-tit { grid-area: tit; padding: 1.9rem .9rem 0; font-size: clamp(1.15rem, 2.2vw, 1.5rem); font-weight: 800; line-height: 1.05; }
+.capas--grade > li:nth-child(7n+1) .cc-tit::before { content: "Destaque da estante"; display: block; margin: 0 0 .5rem; font: 700 .75rem/1.2 var(--ui); letter-spacing: 0; }
+.capas--grade > li:nth-child(7n+1) .cc-aut { grid-area: aut; padding: .35rem .9rem 0; margin: 0; }
+.capas--grade > li:nth-child(7n+1) .cc-porque { grid-area: por; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin: .6rem .9rem .9rem; font: 400 .875rem/1.4 var(--texto); }
+.p-biblioteca .capas--grade > li:nth-child(7n+1) :is(.cc-tit, .cc-aut, .cc-porque) { color: var(--tinta); }
+.p-biblioteca .capas--grade > li:nth-child(7n+1) .cc:hover .cc-tit, .p-biblioteca .capas--grade > li:nth-child(7n+1) .cc:focus-visible .cc-tit { color: var(--tinta); text-decoration: underline; }
+@container (max-width: 22rem) { .capas--grade > li:nth-child(7n+1) .cc-porque { -webkit-line-clamp: 4; } }
+@media (max-width: 30rem) { .capas--grade > li:nth-child(7n+1) .cc-tit { font-size: 1.1rem; } }
+
+/* ordens de leitura: papel claro em cima da parede, pra ler */
+.p-biblioteca .trilhas { background: var(--papel); color: var(--tinta); border: 0; border-radius: 4px; padding: 1.5rem clamp(1.1rem, 3vw, 2rem) 2rem; margin: 3rem 0 4rem; }
+.p-biblioteca .trilhas a { color: var(--vermelho-escuro); }
+.p-biblioteca .trilhas a:hover { color: var(--tinta); }
+.p-biblioteca .trilhas :focus-visible { outline-color: var(--tinta); }
+
+/* guias da capa: os que passam do 3º viram uma pilha de livros deitados em cima de uma tábua (desalinho de propósito, com base) */
+.guias-lista li:nth-child(4) { margin-top: 1.6rem; }
+.guias-lista li:nth-child(4)::before { content: "Mais guias, na pilha"; display: block; margin: 0 0 .55rem; font: 700 .8125rem/1 var(--ui); color: var(--cinza); }
+.guias-lista li:nth-child(n+4) + li { margin-top: -.6rem; }
+.guias-lista li:nth-child(n+4) .guia-item { border-radius: 2px; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .2), inset .55rem 0 0 rgba(0, 0, 0, .14); padding-left: 1.3rem; }
+.guias-lista li:nth-child(4) { margin-right: 0; margin-left: 0; width: min(100%, 40rem); }
+.guias-lista li:nth-child(5) { margin-left: 1.1rem; width: min(calc(100% - 1.1rem), 36rem); }
+.guias-lista li:nth-child(6) { margin-left: .4rem; width: min(calc(100% - .4rem), 38rem); }
+.guias-lista li:nth-child(7) { margin-left: 1.6rem; width: min(calc(100% - 1.6rem), 35rem); }
+.guias-lista li:nth-child(n+4):last-child::after { content: ""; display: block; height: 10px; margin: 0 0 0 -1.6rem; width: calc(100% + 4rem); max-width: calc(100vw - 2 * var(--gutter)); background: var(--madeira); box-shadow: 0 8px 0 var(--madeira-frente); margin-bottom: 8px; }
+.guias-lista li:nth-child(5):last-child::after { margin-left: -1.1rem; }
+.guias-lista li:nth-child(6):last-child::after { margin-left: -.4rem; }
 
 @media (max-width: 40rem) {
   .livro { flex-basis: calc(var(--w, 3rem) * .85); }

@@ -45,7 +45,7 @@
     passos.forEach(function (p, k) { p.hidden = k !== i; });
     volta.hidden = i === 0;
     vai.textContent = i === passos.length - 1 ? 'Ver indicação' : 'Próxima';
-    barra.style.width = Math.round((i / passos.length) * 100) + '%';
+    barra.style.width = Math.round(((i + 1) / passos.length) * 100) + '%';
     var marcado = passos[i].querySelector('input:checked') || passos[i].querySelector('input');
     if (marcado && document.activeElement && form.contains(document.activeElement)) marcado.focus();
   }

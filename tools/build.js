@@ -413,7 +413,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
 </section>
 ${(() => { const ps = produtos.filter(p => p.preco != null && p.preco <= 50).sort((a, b) => a.preco - b.preco); return ps.length ? `<section class="generos baratos" aria-labelledby="t-baratos">
   <h2 id="t-baratos">Pra começar gastando pouco</h2>
-  <p class="generos-linha">Os livros mais em conta dos guias na última conferência, do mais barato pro mais caro. O preço muda, então confira na Amazon.</p>
+  <p class="generos-linha">${P ? 'Os livros mais em conta dos guias na última conferência, do mais barato pro mais caro. O preço muda, então confira na Amazon.' : 'Os livros que estavam mais em conta na última conferência. O preço muda, então confira na Amazon.'}</p>
   <ul class="capas">${ps.map(p => cartaoCapa(p, rel)).join('')}</ul>
 </section>` : ''; })()}
 <section class="chamada-quiz">

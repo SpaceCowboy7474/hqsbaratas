@@ -27,3 +27,4 @@ Site estático de guias pra ler quadrinho, mangá e livro gastando pouco. Meta: 
 ## Skills do projeto (`.claude/settings.json`)
 - **web-quality-skills** (addyosmani): auditoria de SEO, performance, acessibilidade e boas práticas antes de PR.
 - **impeccable** (pbakaus): design e revisão contra cara de IA (`/impeccable audit`, `critique`, `polish`). Roda um script automático no começo da sessão e depois de cada edição (aprovado pelo Lucas em 11/12). O `/impeccable init` já rodou (12/12): contexto de produto no `PRODUCT.md`; o `DESIGN.md` daqui continua valendo.
+- **motion-design** (LottieFiles): tempo, easing e coreografia de animação. Instalada com `npx skills add LottieFiles/motion-design-skill` (em `.claude/skills/`, versão no `skills-lock.json`). Regras de movimento do site no `DESIGN.md`.

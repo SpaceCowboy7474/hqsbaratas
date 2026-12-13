@@ -60,3 +60,13 @@ Gradiente, sombra decorativa, ícone de biblioteca pronta, carrossel, pop-up, im
 
 ## Qualidade mínima
 Celular 360 px sem rolagem lateral (a estante rola dentro dela), foco visível, alvos de toque ≥ 44 px, página < 100 KB sem fontes.
+
+## Direção "sebo de noite" (13/12, aprovada pelo Lucas) — vale por cima do que está acima
+- **Cores:** parede `#1E3A33` (verde), tábua `#B07A46` com frente `#7A4A24`, etiqueta `#F2C230`, tijolo `#C4512B` (detalhe e lombada, sem texto pequeno em cima no papel), tijolo escuro `#A3401F` (links, 5,8:1), azul tinta `#2C4B7C`, oliva `#8C9A4B`. Texto continua tinta `#1D1B18` no papel `#F7F4EE`. Sai o creme + vermelho.
+- **Letra:** Bricolage Grotesque (600/800) nos títulos, cara de fanzine. Atkinson Hyperlegible no texto e nos botões (leitura fácil). Saem Fraunces, Source Serif 4 e Inter do site (o `og.py` ainda usa as antigas).
+- **Marca:** etiqueta de sebo com furo e duas lombadas (`favicon.svg` e o símbolo no topo). Na parede, etiqueta amarela; no papel, etiqueta verde.
+- **Capa:** cabeçalho, título, busca e estante na parede verde com grão de papel (SVG de ruído no CSS, sem imagem). O resto da página no papel (`.papel-baixo`).
+- **Estante:** lombadas de larguras e alturas diferentes em 6 cores, folga entre algumas, um livro inclinado, dois de frente com a capa real e uma pilha deitada no começo. Tábua com espessura (borda + frente + sombra).
+- **Guias na capa:** o 1º é destaque (bloco verde), o 2º e o 3º são linhas normais, o resto vira pilha de lombadas coloridas.
+- **Biblioteca:** a cada 7 obras, uma vira destaque deitado (capa maior + título grande), pra grade não parecer loja.
+- **Formas:** canto de 2 a 4 px. Nada de pílula.

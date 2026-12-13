@@ -63,13 +63,25 @@ function ficha(p, rel) {
 }
 
 function estante(ids, rel) {
-  // estante da capa: lombadas de alturas diferentes, cada uma leva ao guia do livro
+  // estante da capa (DESIGN.md, "sebo de noite"): lombadas de alturas e larguras diferentes, cada uma leva à ficha;
+  // dois livros de frente com a capa real, um inclinado com folga, e uma pilha deitada no fim
   const alturas = [92, 78, 86, 100, 72, 94, 82, 88, 76, 98, 84, 90, 80];
-  const tons = ['a', 'b', 'c', 'a', 'd', 'b', 'a', 'c', 'b', 'd', 'a', 'c', 'b'];
-  return `<div class="estante">` + ids.map((id, i) => {
+  const larguras = [3.1, 2.6, 3.6, 2.9, 3.3, 2.5, 3.8, 2.8, 3.2, 3.5, 2.7, 3.4, 3];
+  const tons = ['a', 'b', 'c', 'd', 'e', 'f', 'b', 'a', 'd', 'c', 'f', 'e', 'a'];
+  const deFrente = new Set([0, 7]);
+  const inclinado = new Set([4, 11]);
+  const pilha = ids.slice(-3);
+  const pe = ids.slice(0, -3);
+  return `<div class="estante">` + `<span class="pilha">` + pilha.map((id, k) => {
+    const p = byId[id];
+    return `<a class="deitado deitado--${k}" href="${fichaObra(p, rel)}"><span>${esc(tituloCurto(p))}</span></a>`;
+  }).join('') + `</span>` + pe.map((id, i) => {
     const p = byId[id];
     const pr = config.mostrarPreco && p.preco != null ? brl(p.preco) : '';
-    return `<a class="livro livro--${tons[i % tons.length]}" style="--h:${alturas[i % alturas.length]}%;--i:${i}" href="${fichaObra(p, rel)}">
+    if (deFrente.has(i)) return `<a class="livro livro--frente" style="--i:${i}" href="${fichaObra(p, rel)}" aria-label="${esc(p.titulo)}">
+      <span class="cc-capa">${capaImg(p)}<span class="cc-lomb" aria-hidden="true">${esc(tituloCurto(p))}</span></span>
+    </a>`;
+    return `<a class="livro livro--${tons[i % tons.length]}${inclinado.has(i) ? ' livro--inclinado' : ''}" style="--h:${alturas[i % alturas.length]}%;--w:${larguras[i % larguras.length]}rem;--i:${i}" href="${fichaObra(p, rel)}">
       <span class="livro-titulo">${esc(p.titulo.replace(/,? vol\. 1$/, ''))}</span>
       ${pr ? `<span class="livro-preco">${pr}</span>` : ''}
     </a>`;
@@ -161,17 +173,17 @@ ${caminho === '404.html' ? '<meta name="robots" content="noindex">' : `<link rel
 <meta property="og:image:alt" content="${esc(titulo)}">
 <meta name="twitter:card" content="summary_large_image">${ld ? `
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
-<meta name="theme-color" content="#F5EFE3">
+<meta name="theme-color" content="#1E3A33">
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="${config.site}" href="${rel}feed.xml">
-<link rel="preload" href="${rel}fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${rel}fonts/bricolage-grotesque-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${rel}estilo.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="${classe}">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
-  <a class="marca" href="${rel}" aria-label="${config.site}, início">HQs <span>Baratas</span></a>
+  <a class="marca" href="${rel}" aria-label="${config.site}, início"><svg class="marca-simbolo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M6 6h18l10 10v18H6z" fill="#F2C230"/><circle cx="25" cy="13" r="2.6" fill="#1E3A33"/><path d="M12 14v16M17 18v12" stroke="#1E3A33" stroke-width="3" stroke-linecap="round"/></svg><span>hqs baratas</span></a>
   <nav aria-label="Principal">
     <a href="${rel}#guias">Guias</a>
     <a href="${rel}biblioteca/">Biblioteca</a>
@@ -182,7 +194,7 @@ ${caminho === '404.html' ? '<meta name="robots" content="noindex">' : `<link rel
 ${corpo}
 </main>
 <footer class="rodape">
-  <p class="marca marca--rodape">HQs <span>Baratas</span></p>
+  <p class="marca marca--rodape"><svg class="marca-simbolo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M6 6h18l10 10v18H6z" fill="#F2C230"/><circle cx="25" cy="13" r="2.6" fill="#1E3A33"/><path d="M12 14v16M17 18v12" stroke="#1E3A33" stroke-width="3" stroke-linecap="round"/></svg><span>hqs baratas</span></p>
   <p>Guias pra ler quadrinho, mangá e livro gastando pouco.${P ? ' Preços conferidos à mão, sempre com data.' : ' O preço que vale é sempre o da loja na hora da compra.'}</p>
   <nav aria-label="Rodapé">
     <a href="${rel}sobre/">Sobre</a>
@@ -390,7 +402,8 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
       <span class="guia-item-resumo">${esc(g.meta.resumo)}</span>
     </a></li>`).join('');
   const ordemEstante = ['maus', 'batman-ano-um', 'death-note-black-1', 'watchmen', 'persepolis', 'haikyu-big-1', 'uzumaki', 'mal-estar-na-civilizacao', 'one-piece-3em1-1', 'turma-da-monica-lacos', 'pluto-1', 'batman-cavaleiro-das-trevas', 'em-busca-de-sentido', 'retalhos', 'jojolion-1', 'pedagogia-do-oprimido', 'tornar-se-pessoa'];
-  const corpo = `<section class="capa">
+  const corpo = `<div class="parede">
+<section class="capa">
   <h1>${P ? 'Quadrinho, mangá e livro pelo menor preço, com data.' : 'Quadrinho, mangá e livro sem gastar muito.'}</h1>
   <p class="capa-linha-fina">${P ? 'Guias pra escolher o que ler e onde sai mais barato. Cada preço foi conferido à mão e mostra o dia em que foi visto.' : 'Guias pra escolher o que ler, por onde começar e qual edição costuma sair mais em conta.'}</p>
   ${buscaAmazon('busca-capa')}
@@ -400,6 +413,8 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
   ${estante(ordemEstante, rel)}
   <p class="prateleira-legenda">${P ? `Os livros dos guias, com o preço de ${dataBR(config.dataConferencia)}.` : 'Os livros dos guias.'} Toque num deles pra ver a ficha.</p>
 </section>
+</div>
+<div class="papel-baixo">
 <section class="guias" id="guias" aria-labelledby="t-guias">
   <h2 id="t-guias">Guias</h2>
   <ol class="guias-lista">${lista}</ol>
@@ -426,7 +441,8 @@ ${(() => { const ps = produtos.filter(p => p.preco != null && p.preco <= 50).sor
   <p>Seis perguntas e o quiz indica uma primeira leitura, com mais duas opções e a capa de cada uma.</p>
   <a class="botao" href="quiz/">Fazer o quiz</a>
 </section>
-${avisoCurto(rel)}`;
+${avisoCurto(rel)}
+</div>`;
   grava('', pagina({ caminho: '', titulo: config.site, descricao: 'Guias pra ler quadrinho, mangá e livro gastando pouco: onde comprar, por onde começar e qual edição sai mais em conta.', corpo, rel, classe: 'p-inicio', og: 'capa',
     ld: { '@context': 'https://schema.org', '@type': 'WebSite', name: config.site, url: config.url + '/', inLanguage: 'pt-BR' } }));
 }

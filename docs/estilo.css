@@ -1,22 +1,32 @@
 /* HQs Baratas — regras em DESIGN.md */
-@font-face { font-family: "Fraunces"; src: url("fonts/fraunces-latin-opsz-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Source Serif 4"; src: url("fonts/source-serif-4-latin-wght-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
-@font-face { font-family: "Inter"; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-800.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url("fonts/bricolage-grotesque-600.woff2") format("woff2"); font-weight: 500 650; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-400.woff2") format("woff2"); font-weight: 300 500; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/atkinson-400-italic.woff2") format("woff2"); font-weight: 300 500; font-style: italic; font-display: swap; }
 
 :root {
-  --papel: #F5EFE3;
-  --papel-2: #EDE4D3;
-  --papel-3: #E3D7C1;
-  --tinta: #1C1A17;
-  --cinza: #5E574D;
-  --linha: #D9CFBD;
-  --vermelho: #B3261E;
-  --vermelho-escuro: #8E1D17;
+  /* "sebo de noite" (13/12): parede verde, tábua de madeira, lombadas coloridas, papel claro pra ler */
+  --papel: #F7F4EE;
+  --papel-2: #EFE9DE;
+  --papel-3: #E4DCCB;
+  --tinta: #1D1B18;
+  --cinza: #57524A;
+  --linha: #E2DCCF;
+  --vermelho: #C4512B;          /* tijolo: detalhe de ícone, fio, lombada (sem texto pequeno em cima no papel) */
+  --vermelho-escuro: #A3401F;   /* tijolo escuro: links e texto (5,8:1 no papel) */
+  --parede: #1E3A33;
+  --parede-tinta: #F4ECDC;
+  --parede-cinza: #C9D6CC;
+  --madeira: #B07A46;
+  --madeira-frente: #7A4A24;
+  --etiqueta: #F2C230;
+  --azul: #2C4B7C;
+  --oliva: #8C9A4B;
 
-  --titulo: "Fraunces", Georgia, serif;
-  --texto: "Source Serif 4", Georgia, serif;
-  --ui: "Inter", system-ui, sans-serif;
+  --titulo: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+  --texto: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --ui: "Atkinson Hyperlegible", Verdana, sans-serif;
 
   --coluna: 40rem;
   --largo: 68rem;
@@ -333,23 +343,153 @@ li:nth-child(odd) > a > .cc-capa.sem-capa .cc-lomb { color: var(--tinta); }
   .botao:active, .filtro:active { transform: none; }
 }
 
-/* ===== Fundo: parede de livraria (Lucas aprovou 13/12, opção B) ===== */
-/* Na capa, o topo (cabeçalho, título, busca e estante) fica num papel mais escuro de ponta a ponta,
-   que termina na prateleira preta. Embaixo, o papel claro de sempre. Faixa feita com sombra + recorte, sem imagem. */
-.p-inicio .topo, .p-inicio .capa, .p-inicio .estante {
-  background: var(--papel-3);
-  box-shadow: 0 0 0 100vmax var(--papel-3);
-  clip-path: inset(0 -100vmax);
-}
-.p-inicio .topo { border-bottom-color: transparent; }
-.p-inicio .capa { padding-bottom: 4rem; }
-.p-inicio .prateleira { margin-top: 0; }
-/* lombada clara que tinha a mesma cor da parede vira o papel claro, pra não sumir */
-.p-inicio .livro--b { --fundo: var(--papel); }
-
 /* fileiras de capas que rolam pro lado: barra de rolagem fina, na cor do fio (13/12) */
 .capas { scrollbar-width: thin; scrollbar-color: var(--linha) transparent; }
 .capas::-webkit-scrollbar { height: 4px; }
 .capas::-webkit-scrollbar-track { background: transparent; }
 .capas::-webkit-scrollbar-thumb { background: var(--linha); border-radius: 2px; }
 .capas:hover::-webkit-scrollbar-thumb { background: var(--cinza); }
+
+/* ===== Direção "sebo de noite" (Lucas aprovou 13/12): parede verde com grão, tábua de madeira, lombadas soltas, letra de fanzine ===== */
+a { color: var(--vermelho-escuro); }
+a:hover { color: var(--tinta); }
+.topo nav a:hover, .guia-item:hover .guia-item-titulo, .cc:hover .cc-tit, .trilha li[aria-current] strong, .pergunta.falta legend::after { color: var(--vermelho-escuro); }
+h1, h2, h3, .capa h1, .guia-cabeca h1 { letter-spacing: -.02em; }
+.capa h1 { font-weight: 800; letter-spacing: -.03em; }
+
+/* marca: etiqueta de sebo com duas lombadas */
+.marca { display: inline-flex; align-items: center; gap: .55rem; font: 800 1.5rem/1 var(--titulo); letter-spacing: -.035em; color: var(--tinta); }
+.marca span { color: inherit; }
+.marca-simbolo { width: 2.1rem; height: 2.1rem; flex: none; }
+.marca-simbolo path:first-child { fill: var(--parede); }
+.marca-simbolo circle { fill: var(--etiqueta); }
+.marca-simbolo path:last-child { stroke: var(--etiqueta); }
+.marca--rodape { display: flex; }
+
+/* capa: tudo até a estante fica na parede verde com grão de papel */
+body.p-inicio {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"), var(--parede);
+}
+.p-inicio .topo { border-bottom-color: rgba(244, 236, 220, .14); }
+.p-inicio .marca, .p-inicio .topo nav a { color: var(--parede-tinta); }
+.p-inicio .topo nav a:hover { color: var(--etiqueta); }
+.p-inicio .marca-simbolo path:first-child { fill: var(--etiqueta); }
+.p-inicio .marca-simbolo circle { fill: var(--parede); }
+.p-inicio .marca-simbolo path:last-child { stroke: var(--parede); }
+.parede { color: var(--parede-tinta); }
+.p-inicio .capa { padding-bottom: 2.5rem; }
+.p-inicio .capa h1 { color: var(--parede-tinta); max-width: 14ch; }
+.p-inicio .capa-linha-fina, .p-inicio .busca label { color: var(--parede-cinza); }
+.p-inicio .busca-linha { border-color: transparent; background: var(--papel); border-radius: 4px; overflow: hidden; }
+.p-inicio .busca button { background: var(--etiqueta); color: var(--tinta); font-weight: 700; }
+.p-inicio .busca button:hover { background: var(--parede-tinta); color: var(--tinta); }
+.p-inicio .busca-linha:focus-within { outline-color: var(--etiqueta); }
+.p-inicio .prateleira-legenda { color: var(--parede-cinza); margin: 2.4rem 0 0; padding-bottom: 2.5rem; }
+.papel-baixo { background: var(--papel); padding: 1px 0 4rem; }
+.p-inicio .rodape { margin-top: 0; color: var(--parede-cinza); border-top-color: rgba(244, 236, 220, .14); }
+.p-inicio .rodape nav a { color: var(--parede-tinta); }
+.p-inicio .rodape .marca { color: var(--parede-tinta); }
+.p-inicio :focus-visible { outline-color: var(--etiqueta); }
+.p-inicio .papel-baixo :focus-visible { outline-color: var(--tinta); }
+
+/* a estante: tábua com frente e sombra, lombadas de larguras diferentes, folga, um inclinado, capas de frente, pilha deitada */
+.estante {
+  height: clamp(15rem, 34vw, 21rem); gap: 3px; padding: 0 .5rem;
+  border-bottom: 12px solid var(--madeira);
+  box-shadow: 0 14px 0 var(--madeira-frente), 0 30px 26px rgba(0, 0, 0, .45);
+}
+.livro {
+  flex: 0 0 var(--w, 3rem); max-width: none; border: 0; border-radius: 2px 2px 0 0;
+  box-shadow: inset -4px 0 0 rgba(0, 0, 0, .18), inset 2px 0 0 rgba(255, 255, 255, .14);
+}
+.livro-titulo { font-weight: 800; }
+.livro--a { --fundo: var(--parede-tinta); --cor: var(--tinta); }
+.livro--b { --fundo: var(--vermelho); --cor: #fff; }
+.livro--c { --fundo: var(--tinta); --cor: var(--parede-tinta); }
+.livro--d { --fundo: var(--azul); --cor: var(--parede-tinta); }
+.livro--e { --fundo: var(--etiqueta); --cor: var(--tinta); }
+.livro--f { --fundo: var(--oliva); --cor: var(--tinta); }
+.livro:nth-child(4n+3) { margin-left: .7rem; }
+.livro--inclinado { transform: rotate(-9deg); transform-origin: 100% 100%; margin-left: 1.9rem; }
+.livro--inclinado:hover, .livro--inclinado:focus-visible { transform: rotate(-9deg) translateY(-6px); }
+.livro--frente { flex: 0 0 auto; height: 86%; aspect-ratio: 2 / 3; margin: 0 .6rem; padding: 0; background: none; box-shadow: 6px 0 0 rgba(0, 0, 0, .3); }
+.livro--frente::before, .livro--frente::after { display: none; }
+.livro--frente .cc-capa { width: 100%; height: 100%; border-radius: 0; }
+.pilha { display: flex; flex-direction: column; justify-content: flex-end; padding-right: .9rem; flex: none; }
+.deitado { display: block; height: 1.65rem; padding: 0 .7rem; font: 700 .8125rem/1.65rem var(--ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; border-radius: 2px 0 0 2px; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18); transition: transform var(--m-rapido) var(--m-sai); }
+.deitado--0 { background: var(--azul); color: var(--parede-tinta); width: 9.4rem; margin-left: .6rem; }
+.deitado--1 { background: var(--parede-tinta); color: var(--tinta); width: 10.2rem; }
+.deitado--2 { background: var(--vermelho); color: #fff; width: 9.6rem; margin-left: .3rem; }
+.deitado:hover, .deitado:focus-visible { transform: translateX(-6px); }
+.deitado:hover { color: inherit; }
+.deitado--0:hover { color: var(--parede-tinta); } .deitado--2:hover { color: #fff; }
+
+/* guias na capa: um destaque, dois normais, o resto vira pilha de lombadas */
+.guias-lista { border-top: 0; display: grid; gap: .6rem; }
+.guias-lista li { border-bottom: 0; }
+.guias-lista li:first-child .guia-item { background: var(--parede); color: var(--parede-tinta); padding: 1.5rem 1.4rem; border-radius: 4px; grid-template-columns: 3.5rem minmax(0, 1fr); }
+.guias-lista li:first-child .guia-item-titulo { font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: 800; line-height: 1.05; }
+.guias-lista li:first-child .guia-item-resumo { color: var(--parede-cinza); grid-column: 2; }
+.guias-lista li:first-child .guia-item-icone { width: 3rem; height: 3rem; color: var(--etiqueta); grid-row: span 2; align-self: start; }
+.guias-lista li:first-child .guia-item:hover .guia-item-titulo { color: var(--etiqueta); }
+.guias-lista li:nth-child(2) .guia-item, .guias-lista li:nth-child(3) .guia-item { border-bottom: 1px solid var(--linha); }
+.guias-lista li:nth-child(n+4) .guia-item { grid-template-columns: 2rem minmax(0, 1fr); padding: .85rem 1rem; color: var(--parede-tinta); background: var(--azul); border-radius: 2px; transition: transform var(--m-rapido) var(--m-sai); }
+.guias-lista li:nth-child(n+4) .guia-item-resumo { display: none; }
+.guias-lista li:nth-child(n+4) .guia-item-icone { width: 1.6rem; height: 1.6rem; color: inherit; grid-row: auto; margin: 0; }
+.guias-lista li:nth-child(n+4) .guia-item-titulo { font-size: 1.1rem; font-weight: 800; }
+.guias-lista li:nth-child(n+4) .guia-item:hover .guia-item-titulo { color: inherit; }
+.guias-lista li:nth-child(n+4) .guia-item:hover { transform: translateX(4px); }
+.guias-lista li:nth-child(5) .guia-item { background: var(--vermelho-escuro); color: #fff; }
+.guias-lista li:nth-child(6) .guia-item { background: var(--tinta); }
+.guias-lista li:nth-child(7) .guia-item { background: var(--parede); }
+.guias-lista li:nth-child(4) { margin-right: 1.4rem; }
+.guias-lista li:nth-child(5) { margin-left: .9rem; }
+.guias-lista li:nth-child(6) { margin-right: .5rem; }
+.guias-lista li:nth-child(n+4) .icone path, .guias-lista li:first-child .icone path { stroke: currentColor; }
+
+/* chamadas do fim da capa: a do quiz vira etiqueta amarela */
+.chamada-quiz + .chamada-quiz { background: var(--etiqueta); border-radius: 4px; max-width: calc(var(--largo) - 2 * var(--gutter)); margin-inline: auto; }
+@media (max-width: 70rem) { .chamada-quiz + .chamada-quiz { margin-inline: var(--gutter); } }
+.chamada-quiz + .chamada-quiz .botao { background: var(--tinta); }
+.chamada-quiz + .chamada-quiz .botao:hover { background: var(--parede); }
+
+/* botões, fichas, capas */
+.botao { background: var(--parede); border-radius: 4px; font-weight: 700; }
+.botao:hover { background: var(--vermelho-escuro); }
+.busca button { font-weight: 700; }
+.busca button:hover { background: var(--parede); }
+.ficha-capa, .cc-capa.sem-capa, .cc-capa { background: var(--parede); }
+.lombada { background: var(--parede); }
+.lombada::before, .lombada::after, .cc-capa.sem-capa::before, .cc-capa.sem-capa::after { background: var(--etiqueta); }
+li:nth-child(4n+1) > a > .cc-capa.sem-capa { background: var(--azul); }
+li:nth-child(4n+3) > a > .cc-capa.sem-capa { background: var(--vermelho-escuro); }
+li:nth-child(odd) > a > .cc-capa.sem-capa .cc-lomb { color: var(--parede-tinta); }
+.cc-capa { box-shadow: 4px 4px 0 rgba(29, 27, 24, .16); }
+.ficha { border-radius: 4px; }
+.ficha--top { border-color: var(--etiqueta); box-shadow: inset 0 4px 0 var(--etiqueta); }
+.opcao:has(input:checked) { border-color: var(--parede); box-shadow: inset 0 0 0 1px var(--parede); }
+.opcao input { accent-color: var(--parede); }
+.quiz-progresso span { background: var(--parede); }
+.filtro[aria-pressed="true"] { background: var(--parede); border-color: var(--parede); }
+
+/* biblioteca: a cada 7 obras, uma vira destaque deitado (capa grande + título grande), pra grade não parecer loja */
+.capas--grade { grid-auto-flow: row dense; }
+.capas--grade > li:nth-child(7n+1):not([hidden]) { grid-column: span 2; }
+.capas--grade > li:nth-child(7n+1) .cc { flex-direction: row; align-items: flex-end; gap: 1rem; flex-wrap: wrap; }
+.capas--grade > li:nth-child(7n+1) .cc-capa { width: 9.5rem; flex: none; }
+.capas--grade > li:nth-child(7n+1) .cc-tit { font-size: 1.35rem; font-weight: 800; line-height: 1.1; flex: 1 1 6rem; }
+.capas--grade > li:nth-child(7n+1) .cc-aut { flex-basis: 100%; margin-left: 10.5rem; margin-top: -.6rem; }
+@media (max-width: 30rem) { .capas--grade > li:nth-child(7n+1) .cc-capa { width: 7.5rem; } .capas--grade > li:nth-child(7n+1) .cc-aut { margin-left: 8.5rem; } }
+
+@media (max-width: 40rem) {
+  .livro { flex-basis: calc(var(--w, 3rem) * .85); }
+  .livro--inclinado { margin-left: 1.5rem; }
+  .deitado { font-size: .75rem; padding: 0 .5rem; }
+  .deitado--0 { width: 6.4rem; } .deitado--1 { width: 7rem; } .deitado--2 { width: 6.6rem; }
+  .pilha { padding-right: .6rem; }
+  .livro--frente { height: 72%; margin: 0 .4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deitado, .guias-lista li:nth-child(n+4) .guia-item { transition: none; }
+  .deitado:hover, .guias-lista li:nth-child(n+4) .guia-item:hover { transform: none; }
+}

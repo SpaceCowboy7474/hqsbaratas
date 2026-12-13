@@ -336,15 +336,11 @@ li:nth-child(odd) > a > .cc-capa.sem-capa .cc-lomb { color: var(--tinta); }
 /* ===== Fundo: parede de livraria (Lucas aprovou 13/12, opção B) ===== */
 /* Na capa, o topo (cabeçalho, título, busca e estante) fica num papel mais escuro de ponta a ponta,
    que termina na prateleira preta. Embaixo, o papel claro de sempre. Faixa feita com sombra + recorte, sem imagem. */
-/* reforço 13/12: parede mais escura (#D8C8AA) pra aparecer de verdade; texto cinza da faixa escurece junto (5,9:1) */
-.p-inicio { --parede: #D8C8AA; }
 .p-inicio .topo, .p-inicio .capa, .p-inicio .estante {
-  --cinza: #4A443B;
-  background: var(--parede);
-  box-shadow: 0 0 0 100vmax var(--parede);
+  background: var(--papel-3);
+  box-shadow: 0 0 0 100vmax var(--papel-3);
   clip-path: inset(0 -100vmax);
 }
-.p-inicio .topo nav a:hover { color: var(--tinta); }
 .p-inicio .topo { border-bottom-color: transparent; }
 .p-inicio .capa { padding-bottom: 4rem; }
 .p-inicio .prateleira { margin-top: 0; }

@@ -29,7 +29,7 @@ Estante de papel. O site parece uma revista impressa e a coisa que fica na memó
 - **Aviso de afiliado:** uma linha no topo de cada guia e no fim da capa; completo em `/afiliados/`; frase de associado no rodapé de toda página.
 
 ## Fundo da capa (13/12)
-Parede de livraria: na página inicial, cabeçalho, título, busca e estante ficam na cor `--parede` (#D8C8AA) de ponta a ponta, e a faixa termina na prateleira preta. Embaixo, o `--papel` de sempre. Feito com sombra + recorte (`box-shadow` + `clip-path`), sem imagem. Na capa, a lombada `livro--b` usa `--papel` pra não sumir na parede. Na faixa o `--cinza` vira #4A443B (5,9:1); o vermelho só aparece no wordmark, texto grande (4,0:1); hover do menu fica na tinta.
+Parede de livraria: na página inicial, cabeçalho, título, busca e estante ficam no `--papel-3` de ponta a ponta, e a faixa termina na prateleira preta. Embaixo, o `--papel` de sempre. Feito com sombra + recorte (`box-shadow` + `clip-path`), sem imagem. Na capa, a lombada `livro--b` usa `--papel` pra não sumir na parede. Textos na faixa passam AA (cinza 5,0:1, vermelho 4,6:1).
 
 ## Capas
 - Ficha: capa à esquerda, sobre fundo de tinta. Sem capa, volta a lombada escura com os fios vermelhos.

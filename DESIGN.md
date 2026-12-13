@@ -43,7 +43,14 @@ Estante de papel. O site parece uma revista impressa e a coisa que fica na memó
 - Guia novo: rodar o `og.py` antes do `build.js`. O `check.js` acusa página sem imagem.
 
 ## Movimento
-Um momento só: as lombadas sobem pra estante ao abrir a capa (cascata de 45 ms). Hover: a lombada sobe 6 px. Com `prefers-reduced-motion` não tem animação.
+- Momento principal: as lombadas sobem pra estante ao abrir a capa (cascata de 45 ms).
+- Movimento curto (13/12, skill motion-design), 150–300 ms, tokens `--m-*` em `src/estilo.css`:
+  - Hover: lombada sobe 6 px, capa do cartão sobe 5 px (150 ms).
+  - Toque: botão e filtro encolhem a 97% (120 ms).
+  - Quiz: a pergunta entra pelo lado em que a pessoa anda (220 ms); o resultado sobe 8 px (280 ms).
+  - Biblioteca: a lista sobe 8 px quando muda o filtro (280 ms).
+- Nada começa invisível (a opacidade parte de 50%) e nada atrasa o clique.
+- Com `prefers-reduced-motion` não tem animação.
 
 ## Proibido
 Gradiente, sombra decorativa, ícone de biblioteca pronta, carrossel, pop-up, imagem gerada por IA, numeração 01/02/03 em coisa que não é sequência, seta "→" em botão.

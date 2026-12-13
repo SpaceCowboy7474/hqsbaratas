@@ -1,3 +1,11 @@
+// movimento curto: reinicia a animação de entrada (o CSS só anima sem prefers-reduced-motion)
+function entra(el, cls) {
+  if (!el) return;
+  el.classList.remove('entra-dir', 'entra-esq', 'entra-sobe');
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
 // HQs Baratas: capas com plano B e quiz. (A classe .js que liga a animação da estante é posta no <head>.)
 
 // ---------- capas: Amazon (Associados) → Open Library → Amazon pelo código → lombada tipográfica ----------
@@ -41,8 +49,10 @@
   var atual = 0;
 
   function mostra(i) {
+    var avanca = i >= atual;
     atual = i;
     passos.forEach(function (p, k) { p.hidden = k !== i; });
+    entra(passos[i], avanca ? 'entra-dir' : 'entra-esq');
     volta.hidden = i === 0;
     vai.textContent = i === passos.length - 1 ? 'Ver indicação' : 'Próxima';
     barra.style.width = Math.round(((i + 1) / passos.length) * 100) + '%';
@@ -94,6 +104,7 @@
     var lista = pontua(r);
     barra.style.width = '100%';
     form.hidden = true;
+    entra(saida, 'entra-sobe');
     saida.innerHTML =
       '<h2>Comece por ' + esc(lista[0].p.titulo) + '</h2>' +
       '<div class="fichas fichas--um">' + ficha(lista[0].p, true) + '</div>' +
@@ -128,6 +139,7 @@
       var ok = (!f.genero || li.dataset.genero === f.genero) && (!f.nivel || li.dataset.nivel === f.nivel);
       li.hidden = !ok; if (ok) n++;
     });
+    entra(acervo, 'entra-sobe');
     conta.textContent = n === itens.length ? '' : n === 0 ? 'Nenhuma obra com esses filtros.' : n + (n > 1 ? ' obras' : ' obra');
   }
   caixa.addEventListener('click', function (e) {

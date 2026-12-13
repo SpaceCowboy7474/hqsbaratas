@@ -63,7 +63,7 @@ Celular 360 px sem rolagem lateral (a estante rola dentro dela), foco visível, 
 
 ## Direção "sebo de noite" (13/12, aprovada pelo Lucas) — vale por cima do que está acima
 - **Cores:** parede `#1E3A33` (verde), tábua `#B07A46` com frente `#7A4A24`, etiqueta `#F2C230`, tijolo `#C4512B` (detalhe e lombada, sem texto pequeno em cima no papel), tijolo escuro `#A3401F` (links, 5,8:1), azul tinta `#2C4B7C`, oliva `#8C9A4B`. Texto continua tinta `#1D1B18` no papel `#F7F4EE`. Sai o creme + vermelho.
-- **Letra:** Bricolage Grotesque (600/800) nos títulos, cara de fanzine. Atkinson Hyperlegible no texto e nos botões (leitura fácil). Saem Fraunces, Source Serif 4 e Inter do site (o `og.py` ainda usa as antigas).
+- **Letra:** Bricolage Grotesque (600/800) nos títulos, cara de fanzine. Atkinson Hyperlegible no texto e nos botões (leitura fácil). Saem Fraunces, Source Serif 4 e Inter (arquivos apagados). As imagens de compartilhar (`og.py`) seguem o mesmo visual.
 - **Marca:** etiqueta de sebo com furo e duas lombadas (`favicon.svg` e o símbolo no topo). Na parede, etiqueta amarela; no papel, etiqueta verde.
 - **Capa:** cabeçalho, título, busca e estante na parede verde com grão de papel (SVG de ruído no CSS, sem imagem). O resto da página no papel (`.papel-baixo`).
 - **Estante:** lombadas de larguras e alturas diferentes em 6 cores, folga entre algumas, um livro inclinado, dois de frente com a capa real e uma pilha deitada no começo. Tábua com espessura (borda + frente + sombra).

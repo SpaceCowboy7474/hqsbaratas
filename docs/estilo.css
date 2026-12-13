@@ -329,6 +329,6 @@ li:nth-child(odd) > a > .cc-capa.sem-capa .cc-lomb { color: var(--tinta); }
   @keyframes m-sobe { from { transform: translateY(8px); opacity: .5; } }
 }
 @media (prefers-reduced-motion: reduce) {
-  .livro, .botao, .botao--sec, .filtro, .opcao, .ficha { transition: none; }
+  .cc-capa, .livro, .botao, .botao--sec, .filtro, .opcao, .ficha { transition: none; }
   .botao:active, .filtro:active { transform: none; }
 }

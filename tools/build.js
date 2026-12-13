@@ -25,6 +25,8 @@ const capaOL = p => [/^[0-9]{9}[0-9X]$/.test(p.asin) ? `https://covers.openlibra
 const capaImg = (p, cls = 'capa-img') => `<img class="${cls}" src="${esc(capaAmz(p))}" data-alt="${esc(capaOL(p))}" alt="Capa de ${esc(p.titulo)}" loading="lazy" decoding="async" width="160" height="240" referrerpolicy="no-referrer-when-downgrade">`;
 const tituloCurto = p => p.titulo.replace(/,? vol\. 1$/, '');
 const P = config.mostrarPreco; // textos que falam de preço mudam com isso
+// imagem de compartilhar com ?v=<hash>: WhatsApp, X e Facebook guardam a imagem pelo endereço, então imagem nova precisa de endereço novo
+const ogUrl = nome => { const f = path.join(ROOT, 'src', 'og', `${nome}.png`); const v = fs.existsSync(f) ? require('crypto').createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 8) : ''; return `${config.url}/og/${nome}.png${v ? `?v=${v}` : ''}`; };
 const fichaObra = (p, rel) => `${rel}biblioteca/${p.id}/`; // página da obra na Biblioteca
 
 function frontmatter(src) {
@@ -167,7 +169,7 @@ ${caminho === '404.html' ? '<meta name="robots" content="noindex">' : `<link rel
 <meta property="og:type" content="${tipo}">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="${config.site}">
-<meta property="og:image" content="${config.url}/og/${og}.png">
+<meta property="og:image" content="${ogUrl(og)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(titulo)}">
@@ -255,7 +257,7 @@ ${markdown(g.body, rel)}
   </aside>
 </article>`;
   const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: g.meta.titulo, description: g.meta.descricao, inLanguage: 'pt-BR',
-    dateModified: config.dataConferencia, image: `${config.url}/og/${g.slug}.png`, mainEntityOfPage: `${config.url}/guias/${g.slug}/`,
+    dateModified: config.dataConferencia, image: ogUrl(g.slug), mainEntityOfPage: `${config.url}/guias/${g.slug}/`,
     publisher: { '@type': 'Organization', name: config.site, url: config.url } };
   grava(`guias/${g.slug}`, pagina({ caminho: `guias/${g.slug}/`, titulo: g.meta.titulo, descricao: g.meta.descricao, corpo, rel, classe: 'p-guia', og: g.slug, tipo: 'article', ld }));
 }
@@ -279,7 +281,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'content', 'paginas'))) {
   const generosUsados = Object.keys(NOMES).filter(g => produtos.some(p => p.genero === g));
   const cartao = p => `<li data-genero="${p.genero}" data-nivel="${nivel(p)}"><a class="cc" href="${p.id}/">
     <span class="cc-capa">${capaImg(p)}<span class="cc-lomb" aria-hidden="true">${esc(tituloCurto(p))}</span></span>
-    <span class="cc-tit">${esc(tituloCurto(p))}</span><span class="cc-aut">${esc(p.autor.split(',')[0])}</span></a></li>`;
+    <span class="cc-tit">${esc(tituloCurto(p))}</span><span class="cc-aut">${esc(p.autor.split(',')[0])}</span>${p.porque ? `<span class="cc-porque">${esc(p.porque)}</span>` : ''}</a></li>`;
   const trilhaHtml = (t, atual, relObra) => `<ol class="trilha">${t.ids.map(id => { const o = byId[id];
     return id === atual ? `<li aria-current="true"><strong>${esc(tituloCurto(o))}</strong></li>` : `<li><a href="${relObra}${id}/">${esc(tituloCurto(o))}</a></li>`; }).join('')}</ol>`;
   const corpo = `<article class="guia biblioteca">

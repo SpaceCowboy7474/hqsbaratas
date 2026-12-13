@@ -68,5 +68,7 @@ Celular 360 px sem rolagem lateral (a estante rola dentro dela), foco visível, 
 - **Capa:** cabeçalho, título, busca e estante na parede verde com grão de papel (SVG de ruído no CSS, sem imagem). O resto da página no papel (`.papel-baixo`).
 - **Estante:** lombadas de larguras e alturas diferentes em 6 cores, folga entre algumas, um livro inclinado, dois de frente com a capa real e uma pilha deitada no começo. Tábua com espessura (borda + frente + sombra).
 - **Guias na capa:** o 1º é destaque (bloco verde), o 2º e o 3º são linhas normais, o resto vira pilha de lombadas coloridas.
-- **Biblioteca:** a cada 7 obras, uma vira destaque deitado (capa maior + título grande), pra grade não parecer loja.
+- **Biblioteca (13/12, 2ª rodada):** a página inteira na parede verde. Cada fileira do acervo é uma tábua; a capa fica em pé na madeira e o nome embaixo. Filtro é palavra sublinhada na parede; o escolhido vira etiqueta amarela com furo (nada de caixa). A cada 7 obras, um destaque de 2 colunas: capa do mesmo tamanho das outras + etiqueta amarela da mesma altura com título, autor e "por que ler". Ordens de leitura num bloco de papel.
+- **Pilha de guias (capa):** do 4º guia em diante, livros deitados empilhados em cima de uma tábua, com desalinho de propósito e o rótulo "Mais guias, na pilha".
+- **Imagem de compartilhar:** o endereço leva `?v=<hash>` do arquivo (build.js). WhatsApp e X guardam a imagem pelo endereço; com hash novo, imagem nova aparece.
 - **Formas:** canto de 2 a 4 px. Nada de pílula.

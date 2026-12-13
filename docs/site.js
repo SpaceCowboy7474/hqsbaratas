@@ -45,7 +45,7 @@
     passos.forEach(function (p, k) { p.hidden = k !== i; });
     volta.hidden = i === 0;
     vai.textContent = i === passos.length - 1 ? 'Ver indicação' : 'Próxima';
-    barra.style.width = Math.round((i / passos.length) * 100) + '%';
+    barra.style.width = Math.round(((i + 1) / passos.length) * 100) + '%';
     var marcado = passos[i].querySelector('input:checked') || passos[i].querySelector('input');
     if (marcado && document.activeElement && form.contains(document.activeElement)) marcado.focus();
   }
@@ -63,7 +63,7 @@
       if (r.nivel === 'experiente' && t.indexOf('experiente') >= 0) s += 2;
       if (r.nivel === 'meio') s += 1;
       // sem preço conferido conta como acima do orçamento: melhor não indicar um livro caro pra quem tem R$ 40
-      if (r.orcamento !== 'livre') s += p.faixa != null && p.faixa <= +r.orcamento ? 2 : -3;
+      if (r.orcamento !== 'livre' && p.faixa != null) s += p.faixa <= +r.orcamento ? 2 : -3; // sem faixa conferida: neutro
       return { p: p, s: s };
     }).sort(function (a, b) { return b.s - a.s || a.p.titulo.localeCompare(b.p.titulo); });
   }

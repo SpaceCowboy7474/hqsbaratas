@@ -8,7 +8,7 @@ function entra(el, cls) {
 
 // HQs Baratas: capas com plano B e quiz. (A classe .js que liga a animação da estante é posta no <head>.)
 
-// ---------- capas: Amazon (Associados) → Open Library → Amazon pelo código → lombada tipográfica ----------
+// ---------- capas: Amazon pelo código → Open Library → lombada tipográfica ----------
 (function capas() {
   function falhou(img) {
     // data-alt guarda as próximas tentativas, separadas por espaço
@@ -19,7 +19,7 @@ function entra(el, cls) {
     img.remove();
   }
   function confere(img) {
-    // o widget da Amazon devolve um pixel de 1x1 quando não tem capa
+    // a Amazon devolve um pixel de 1x1 quando não tem capa pro código
     if (img.complete && img.naturalWidth > 0 && img.naturalWidth < 20) falhou(img);
   }
   document.addEventListener('error', function (e) {

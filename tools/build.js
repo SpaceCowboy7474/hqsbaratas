@@ -18,11 +18,12 @@ const dataBR = iso => iso.split('-').reverse().join('/');
 const linkProduto = p => `https://www.amazon.com.br/dp/${p.asin}?tag=${config.tag}`;
 const linkBusca = q => `https://www.amazon.com.br/s?k=${encodeURIComponent(q)}&tag=${config.tag}`;
 const EXT = 'rel="sponsored nofollow noopener" target="_blank"';
-// capas: 1º a imagem do Amazon Associados (formato SiteStripe), 2º Open Library pelo ISBN, 3º a lombada tipográfica (site.js troca na hora)
-const capaAmz = p => p.capa || `https://ws-na.amazon-adsystem.com/widgets/q?_encoding=UTF8&ASIN=${p.asin}&Format=_SL250_&ID=AsinImage&MarketPlace=BR&ServiceVersion=20070822&WS=1&tag=${config.tag}`;
-const capaOL = p => [/^[0-9]{9}[0-9X]$/.test(p.asin) ? `https://covers.openlibrary.org/b/isbn/${p.asin}-M.jpg?default=false` : '',
-  `https://m.media-amazon.com/images/P/${p.asin}.01._SCRMZZZZZZ_SX500_.jpg`].filter(Boolean).join(' '); // 2º e 3º planos: Open Library e a capa da Amazon pelo código
-const capaImg = (p, cls = 'capa-img') => `<img class="${cls}" src="${esc(capaAmz(p))}" data-alt="${esc(capaOL(p))}" alt="Capa de ${esc(p.titulo)}" loading="lazy" decoding="async" width="160" height="240" referrerpolicy="no-referrer-when-downgrade">`;
+// capas: 1º a capa da Amazon pelo código (m.media-amazon.com, mesma edição do link), 2º Open Library pelo ISBN, 3º a lombada tipográfica (site.js troca na hora).
+// O widget de imagem do Associados (ws-na.amazon-adsystem.com, formato SiteStripe) saiu: a Amazon desligou os links de imagem do SiteStripe e ele não entrega capa.
+const capaAmz = p => p.capa || `https://m.media-amazon.com/images/P/${p.asin}.01._SCRMZZZZZZ_SX500_.jpg`;
+const capaOL = p => (p.capa ? [`https://m.media-amazon.com/images/P/${p.asin}.01._SCRMZZZZZZ_SX500_.jpg`] : [])
+  .concat(/^[0-9]{9}[0-9X]$/.test(p.asin) ? [`https://covers.openlibrary.org/b/isbn/${p.asin}-M.jpg?default=false`] : []).join(' '); // planos B: Amazon pelo código (se a capa foi fixada à mão) e Open Library
+const capaImg = (p, cls = 'capa-img') => `<img class="${cls}" src="${esc(capaAmz(p))}" data-alt="${esc(capaOL(p))}" alt="Capa de ${esc(p.titulo)}" loading="lazy" decoding="async" width="160" height="240">`;
 const tituloCurto = p => p.titulo.replace(/,? vol\. 1$/, '');
 const P = config.mostrarPreco; // textos que falam de preço mudam com isso
 // imagem de compartilhar com ?v=<hash>: WhatsApp, X e Facebook guardam a imagem pelo endereço, então imagem nova precisa de endereço novo

@@ -24,7 +24,7 @@ Escolha curada e explicada, com preço conferido e datado, em vez de lista gené
 
 - Leitor chega por busca ou compartilhamento num guia específico, ou pela capa (estante por gênero) e pelo quiz.
 - Compra acontece na Amazon pelo link com a tag; busca na Amazon funciona sem JS.
-- Mudanças sempre por branch `claude/<assunto>` + PR; o Muse revisa, o Lucas aprova.
+- Mudanças sempre por branch `claude/<assunto>` + PR; o agente `revisor-pr` confere, o Lucas aprova.
 
 ## Capabilities and Constraints
 

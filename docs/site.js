@@ -79,8 +79,8 @@ function entra(el, cls) {
       if (r.nivel === 'iniciante' && t.indexOf('iniciante') >= 0) s += 2;
       if (r.nivel === 'experiente' && t.indexOf('experiente') >= 0) s += 2;
       if (r.nivel === 'meio') s += 1;
-      // sem preço conferido fica neutro, e a ficha avisa pra olhar o valor; só perde ponto quem sabidamente passa
-      if (r.orcamento !== 'livre' && p.faixa != null) s += p.faixa <= +r.orcamento ? 2 : -3;
+      // sem preço conferido perde pouco, e a ficha avisa pra olhar o valor; quem sabidamente passa perde mais
+      if (r.orcamento !== 'livre') s += p.faixa == null ? -1 : p.faixa <= +r.orcamento ? 2 : -3;
       return { p: p, s: s };
     }).sort(function (a, b) { return b.s - a.s || sorteio(a.p.titulo, r) - sorteio(b.p.titulo, r); });
   }
@@ -94,7 +94,7 @@ function entra(el, cls) {
     return '<article class="ficha' + (principal ? ' ficha--top' : '') + '">' + capa(p) +
       '<div class="ficha-corpo"><p class="ficha-genero">' + esc(p.generoNome) + '</p><h3>' + esc(p.titulo) + '</h3>' +
       '<p class="ficha-autor">' + esc(p.autor) + '</p><p class="ficha-porque">' + esc(p.porque) + '</p>' +
-      '<p class="ficha-preco ficha-preco--sem">' + (r.orcamento !== 'livre' && p.faixa == null ? 'Confira o preço na Amazon: pode passar do seu orçamento' : 'Preço na Amazon') + '</p>' +
+      '<p class="ficha-preco ficha-preco--sem">' + (r.orcamento === 'livre' || (p.faixa != null && p.faixa <= +r.orcamento) ? 'Preço na Amazon' : p.faixa == null ? 'Confira o preço na Amazon: pode passar do seu orçamento' : 'Passa do orçamento que você marcou') + '</p>' +
       '<a class="botao" href="' + p.link + '" rel="sponsored nofollow noopener" target="_blank">Ver na Amazon</a>' +
       '<p class="ficha-guia"><a href="' + dados.rel + p.obra + '">Ficha completa na Biblioteca</a>' +
       (p.guia ? '. Está no guia <a href="' + dados.rel + 'guias/' + p.guia + '/">' + esc(p.guiaTitulo) + '</a>.' : '') + '</p></div></article>';

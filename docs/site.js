@@ -60,11 +60,18 @@ function entra(el, cls) {
     if (marcado && document.activeElement && form.contains(document.activeElement)) marcado.focus();
   }
 
+  // desempate estável por resposta: sem isso, empate caía sempre na ordem alfabética e livro do fim da lista sumia
+  function sorteio(id, r) {
+    var h = 7, k = id + r.genero + r.clima + r.tamanho + r.formato + r.nivel + r.orcamento;
+    for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 1000003;
+    return h;
+  }
+
   // pontos: gênero pesa mais, depois clima e formato; orçamento tira pontos de quem passa do valor
   function pontua(r) {
     return dados.produtos.map(function (p) {
       var t = p.tags, s = 0;
-      if (r.genero === p.genero || (r.genero === 'ficcao' && t.indexOf('ficcao') >= 0)) s += 6;
+      if (r.genero === p.genero || (r.genero === 'ficcao' && t.indexOf('ficcao') >= 0)) s += 9;
       if (t.indexOf(r.clima) >= 0) s += 3;
       if (r.tamanho !== 'tanto' && t.indexOf(r.tamanho) >= 0) s += 2;
       if (r.formato !== 'tanto' && t.indexOf(r.formato) >= 0) s += 3;
@@ -72,10 +79,10 @@ function entra(el, cls) {
       if (r.nivel === 'iniciante' && t.indexOf('iniciante') >= 0) s += 2;
       if (r.nivel === 'experiente' && t.indexOf('experiente') >= 0) s += 2;
       if (r.nivel === 'meio') s += 1;
-      // sem preço conferido conta como acima do orçamento: melhor não indicar um livro caro pra quem tem R$ 40
-      if (r.orcamento !== 'livre') s += p.faixa != null && p.faixa <= +r.orcamento ? 2 : -3;
+      // sem preço conferido perde pouco, e a ficha avisa pra olhar o valor; quem sabidamente passa perde mais
+      if (r.orcamento !== 'livre') s += p.faixa == null ? -1 : p.faixa <= +r.orcamento ? 2 : -3;
       return { p: p, s: s };
-    }).sort(function (a, b) { return b.s - a.s || a.p.titulo.localeCompare(b.p.titulo); });
+    }).sort(function (a, b) { return b.s - a.s || sorteio(a.p.titulo, r) - sorteio(b.p.titulo, r); });
   }
 
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
@@ -83,11 +90,11 @@ function entra(el, cls) {
     return '<div class="ficha-capa"><img class="capa-img" src="' + esc(p.capa) + '" data-alt="' + esc(p.capaAlt) + '" alt="Capa de ' + esc(p.titulo) + '" width="160" height="240">' +
       '<div class="lombada" aria-hidden="true"><span>' + esc(p.titulo) + '</span></div></div>';
   }
-  function ficha(p, principal) {
+  function ficha(p, principal, r) {
     return '<article class="ficha' + (principal ? ' ficha--top' : '') + '">' + capa(p) +
       '<div class="ficha-corpo"><p class="ficha-genero">' + esc(p.generoNome) + '</p><h3>' + esc(p.titulo) + '</h3>' +
       '<p class="ficha-autor">' + esc(p.autor) + '</p><p class="ficha-porque">' + esc(p.porque) + '</p>' +
-      '<p class="ficha-preco ficha-preco--sem">Preço na Amazon</p>' +
+      '<p class="ficha-preco ficha-preco--sem">' + (r.orcamento === 'livre' || (p.faixa != null && p.faixa <= +r.orcamento) ? 'Preço na Amazon' : p.faixa == null ? 'Confira o preço na Amazon: pode passar do seu orçamento' : 'Passa do orçamento que você marcou') + '</p>' +
       '<a class="botao" href="' + p.link + '" rel="sponsored nofollow noopener" target="_blank">Ver na Amazon</a>' +
       '<p class="ficha-guia"><a href="' + dados.rel + p.obra + '">Ficha completa na Biblioteca</a>' +
       (p.guia ? '. Está no guia <a href="' + dados.rel + 'guias/' + p.guia + '/">' + esc(p.guiaTitulo) + '</a>.' : '') + '</p></div></article>';
@@ -107,9 +114,9 @@ function entra(el, cls) {
     entra(saida, 'entra-sobe');
     saida.innerHTML =
       '<h2>Comece por ' + esc(lista[0].p.titulo) + '</h2>' +
-      '<div class="fichas fichas--um">' + ficha(lista[0].p, true) + '</div>' +
+      '<div class="fichas fichas--um">' + ficha(lista[0].p, true, r) + '</div>' +
       '<h2 class="quiz-mais">Também combinam com você</h2>' +
-      '<div class="fichas">' + ficha(lista[1].p) + ficha(lista[2].p) + '</div>' +
+      '<div class="fichas">' + ficha(lista[1].p, false, r) + ficha(lista[2].p, false, r) + '</div>' +
       '<p><button class="botao botao--sec" type="button" id="quiz-refaz">Refazer o quiz</button></p>';
     saida.focus();
   });
